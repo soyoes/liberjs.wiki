@@ -3,8 +3,8 @@ LiberJS 2.0 ideas
 
 # $conf
 
-	redirect_ie9 			// -> redirect_unsupport_url
-	query_all_layer 	// TODO, find better way
+	-redirect_ie9 	    // use $app.onUnsupported delegate method instead
+	query_all_layer     // TODO, find better way
 	preload_image_path  // a relative path of big images/fonts/css to load before rendering
 	preload_images			// an array of images/fonts/css names
 	liber_path				//extenions js files path
@@ -213,12 +213,13 @@ LiberJS 2.0 ideas
 	
 	[delegates]
 	
-	onload  				//optional, if view need read its url arguments.
-	+onError  			//optional, to handle common errors for this $app
-	drawHeader 			//optional, draw common header
-	drawFooter 			//optional, draw common footer
+	onload  	//optional, if view need read its url arguments.
+	+onError  	//optional, to handle common errors for this $app
+	drawHeader 	//optional, draw common header
+	drawFooter 	//optional, draw common footer
 	-progressBar    //change to onLoadProgress
 	+onLoadProgress //optional, if there is preload contents, and your want to show progress, then implement this method
+        +onUnsupported  //be triggered if current browser is unsupported
 
 # $controller
 
