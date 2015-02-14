@@ -4,4 +4,4 @@
 
 # Documents
 
-[Core::Render](https://github.com/soyoes/liberjs/wiki/Core::Render)
+[::DOMElement](https://github.com/soyoes/liberjs/wiki/::DOMElement)
