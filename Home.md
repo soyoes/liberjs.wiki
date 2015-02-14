@@ -7,6 +7,7 @@ change log
 
 
 $conf
+
 	redirect_ie9 		// -> redirect_unsupport_url
 	query_all_layer // TODO, find better way
 	preload_image_path
@@ -23,6 +24,7 @@ $conf
 	http_host
 
 extentions
+
 	String.prototype.ucfirst
 	String.prototype.toHex
 	String.prototype.getByte //return how many bytes in this str.
@@ -48,6 +50,7 @@ extentions
 	+?Array.prototype.trim	
 	
 modules
+
 	db
 	dataset
 	net->socket
