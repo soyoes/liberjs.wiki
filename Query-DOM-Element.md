@@ -1,0 +1,12 @@
+# Syntax
+
+* The syntax is almost same with jQuery or document.querySelector.
+
+```Javascript
+/**
+* @param QUERY : a XPath query statement.
+* @param eachFunction : [Optional],this func will be exec on all query result.
+* @param allLayers : default TRUE, will be changed later
+*/
+var res = $(QUERY, eachFunction, allLayers);
+```
