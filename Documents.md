@@ -2,8 +2,6 @@
 
 -------
 
-# Documents
-
 ## Getting Start
 * [Configurations](https://github.com/soyoes/liberjs/wiki/Configurations)
 
