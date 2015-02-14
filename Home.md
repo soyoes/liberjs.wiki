@@ -4,4 +4,6 @@
 
 # Documents
 
-[::DOMElement](https://github.com/soyoes/liberjs/wiki/::DOMElement)
+[Create DOM Element](https://github.com/soyoes/liberjs/wiki/Create-DOM-Element)
+[Query DOM Element](https://github.com/soyoes/liberjs/wiki/Query-DOM-Element)
+[Manipulate DOM Element](https://github.com/soyoes/liberjs/wiki/Manipulate-DOM-Element)
