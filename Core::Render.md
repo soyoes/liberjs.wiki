@@ -2,6 +2,7 @@
 
 **1. $TAG_TAME(attributes, target);**
 
+* a TAG_NAME can be either HTML(5) tag or a SVG tag.
 ```Javascript
 /** 
 * @param attributes: string or object
