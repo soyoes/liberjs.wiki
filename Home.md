@@ -7,7 +7,7 @@ LiberJS 2.0 ideas
 	query_all_layer // TODO, find better way
 	preload_image_path
 	liber_path
-	<-log_url>
+	* -log_url
 	+log_path
 	-layout 		//overlay only
 	modules
