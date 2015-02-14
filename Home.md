@@ -7,15 +7,15 @@ LiberJS 2.0 ideas
 	query_all_layer // TODO, find better way
 	preload_image_path
 	liber_path
-	****-log_url 
-	****+log_path
-	****-layout 		//overlay only
+	<-log_url>
+	+log_path
+	-layout 		//overlay only
 	modules
 	preload_images
-	****-layout_options
+	-layout_options
 	default_view
 	image_path
-	****-layer_tag  //use article->header+section+footer
+	-layer_tag  //use article->header+section+footer
 	http_host
 
 # extentions
