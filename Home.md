@@ -1,3 +1,1 @@
-[ver2.0 ideas]
-
-[Ver2.0 Ideas](http://github.com/)
+[Ver2.0 Ideas](https://github.com/soyoes/liberjs/wiki/ver2.0-ideas)
