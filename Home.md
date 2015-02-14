@@ -1,7 +1,7 @@
 
 LiberJS 2.0 ideas
 
-$conf# 
+# $conf
 
 	redirect_ie9 		// -> redirect_unsupport_url
 	query_all_layer // TODO, find better way
@@ -18,7 +18,7 @@ $conf#
 	-layer_tag  //use article->header+section+footer
 	http_host
 
-extentions
+# extentions
 
 	String.prototype.ucfirst
 	String.prototype.toHex
@@ -44,7 +44,7 @@ extentions
 	+?Array.prototype.unique
 	+?Array.prototype.trim	
 	
-modules
+# modules
 
 	db
 	dataset
@@ -66,7 +66,7 @@ modules
 	-ui.froms
 	-ui.slider
 
-$
+# $
 	
 	//var
 	
@@ -121,7 +121,7 @@ $
 	-$.archivePath
 
 
--?$ui 			//merge with $?
+# -?$ui : merge with $?
 	-?hide		//move to Element.prototype?
 	-?show 		//move to Element.prototype?
 	-?toggle 	//move to Element.prototype? OR remove
@@ -147,7 +147,8 @@ $
 	-popupClose
 	-??uploadWindow
 
-Element
+# Element
+
 	+isSvg
 	addClass
 	removeClass
@@ -166,7 +167,8 @@ Element
 	+fire
 
 
-Render
+# Render
+
 	-$select
 	-$slider
 	-$autocomplete //update this later
@@ -177,7 +179,8 @@ Render
 	-?? do we need <datalist> ? not work in safari
 
 
-$app
+# $app
+
 	[properties]
 	*views //array : all rendered views names
 	*view  //str :current view name
@@ -214,17 +217,18 @@ $app
 	-progressBar // change to onLoadProgress
 	+onLoadProgress
 
-$controller
+# $controller
+
 	loaded
 	close
 	redirect
 	enhance	// extend xxx_view from $controller
 
 
--??$history  //merge with $app.views?
+# -??$history  //merge with $app.views?
+
 	*views
 	push
 	init
 
-$browser
-
+# $browser
