@@ -35,12 +35,18 @@ $e(TAG_NAME, attrs, target);
  canvas,embed,audio,video,source,progress
 
 #### SVG tags
- svg,altglyph,altglyphdef,altglyphitem,animate,animateColor,animateMotion,animateTransform,
+ svg,altglyph,altglyphdef,altglyphitem,
+ animate,animateColor,animateMotion,animateTransform,
  circle,clippath,color_profile,cursor,defs,desc,ellipse,
  feblend,fecolormatrix,fecomponenttransfer,fecomposite,feconvolvematrix,
- fediffuselighting,fedisplacementmap,fedistantlight,feflood,fefunca,fefuncb,fefuncg,fefuncr,fegaussianblur,
- feimage,femerge,femergenode,femorphology,feoffset,fepointlight,fespecularlighting,fespotlight,fetile,feturbulence,
- filter,font,font_face,font_face_format,font_face_name,font_face_src,font_face_uri,foreignobject,
- g,glyph,glyphref,hkern,image,line,lineargradient,marker,mask,metadata,missing_glyph,
- mpath,path,pattern,polygon,polyline,radialgradient,rect,script,set,stop,style,switch,symbol,
+ fediffuselighting,fedisplacementmap,fedistantlight,
+ feflood,fefunca,fefuncb,fefuncg,fefuncr,fegaussianblur,
+ feimage,femerge,femergenode,femorphology,
+ feoffset,fepointlight,fespecularlighting,fespotlight,fetile,feturbulence,
+ filter,
+ font,font_face,font_face_format,font_face_name,font_face_src,font_face_uri,
+ foreignobject,g,glyph,glyphref,hkern,image,line,
+ lineargradient,marker,mask,metadata,missing_glyph,
+ mpath,path,pattern,polygon,polyline,radialgradient,
+ rect,script,set,stop,style,switch,symbol,
  text,textpath,tref,tspan,use,view,vkern
