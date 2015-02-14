@@ -1,4 +1,4 @@
-# Basic usage
+# Syntax
 
 **1. $TAG_TAME(attributes, target);**
 
@@ -90,3 +90,13 @@ rp-rt-ruby, object-param, noscript
 [Duplicated]
 del->s, blockquote->q, ins->u
 ```
+
+**4. Other examples**
+
+* Create Element .
+```Javascript
+//create an element only, myEl will not be appended to anywhere 
+var myEl = $div({id:"myDiv"});
+
+```
+
