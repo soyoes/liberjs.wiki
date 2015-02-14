@@ -1,12 +1,7 @@
 
-LiberJS 2.0 
+LiberJS 2.0 ideas
 
-change log
-
-
-
-
-$conf
+$conf# 
 
 	redirect_ie9 		// -> redirect_unsupport_url
 	query_all_layer // TODO, find better way
