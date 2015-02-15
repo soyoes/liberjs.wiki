@@ -13,15 +13,15 @@
 | bind | string:event_name,<br>function:value | this | el.bind('click',function(e){}) |  |
 |  | object:events | this | el.bind({click:func1, dblclick:func2}) |  |
 | unbind |  |  | TODO |
-| hide | - | this | el.hide(); |
-| show | - | this | el.show(); |
-| width |  |  |  |
-| height |  |  |  |
-| clone |  |  | get a clone of this Element, or append a clone to somewhere |
-| unselectable |  |  |  |
-| animate |  |  |  |
-| hover |  |  |  |
-| fire |  |  | TODO |
+| hide | - | this | el.hide(); |  |
+| show | - | this | el.show(); |  |
+| width | - | int | el.width(); |  |
+| height | - | int | el.height(); |  |
+| clone | Element:target[optional] | new Element | el.clone(document.body)<br>//clone and append to body | get a clone of this Element, or append a clone to somewhere |
+| unselectable | - | this | el.unselectable() | disable text selection of this element. |
+| animate |  |  |  | @See [Animation](https://github.com/soyoes/liberjs/wiki/Animate-DOM-Element/) |
+| hover |  |  |  |  |
+| fire |  |  |  | TODO |
 
 ```Javascript
 var els = $(".myClass",function(el, i){
