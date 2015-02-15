@@ -19,7 +19,7 @@
 | height | - | int | el.height(); |  |
 | clone | Element:target[optional] | new Element | el.clone(document.body)<br>//clone and append to body | get a clone of this Element, or append a clone to somewhere |
 | unselectable | - | this | el.unselectable() | disable text selection of this element. |
-| animate |  |  |  | @See [Animation](https://github.com/soyoes/liberjs/wiki/Animate-DOM-Element/) |
+| animate |  |  |  | @See:[Animation](https://github.com/soyoes/liberjs/wiki/Animate-DOM-Element/) |
 | hover |  |  |  |  |
 | fire |  |  |  | TODO |
 
