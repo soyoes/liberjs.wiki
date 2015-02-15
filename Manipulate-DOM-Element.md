@@ -2,26 +2,26 @@
 
 | Method | Params | Return | Example | Desc |
 |----|----|----|----|----|
-| attr | string:property_name,<br>mixed:value | this | el.attr('name','MyName') |  |
-|  | object:attributes | this | el.attr({'name':'MyName',id:"MyID"}) |  |
-|  | string:attr_name | value | el.attr('data') |  |
-| css | string:style_name,<br>mixed:value | this | el.css('width','100px') |  |
-|  | object:styles | this | el.css({width:'100px',height:"20px"}) |  |
-| addClass | string:className | this | el.addClass("newClass") |  |
-| removeClass | string:className| this | el.removeClass("someClass") |  |
-| isSvg | - | bool | el.isSvg() | tell if its SVG tag  |
-| bind | string:event_name,<br>function:value | this | el.bind('click',function(e){}) |  |
-|  | object:events | this | el.bind({click:func1, dblclick:func2}) |  |
+| attr | string:property_name,<br>mixed:value | this |``` el.attr('name','MyName') ``` |  |
+|  | object:attributes | this | ```el.attr({'name':'MyName',id:"MyID"})``` |  |
+|  | string:attr_name | value | ```el.attr('data')``` |  |
+| css | string:style_name,<br>mixed:value | this | ```el.css('width','100px')``` |  |
+|  | object:styles | this | ```el.css({width:'100px',height:"20px"})``` |  |
+| addClass | string:className | this | ```el.addClass("newClass")``` |  |
+| removeClass | string:className| this | ```el.removeClass("someClass")``` |  |
+| isSvg | - | bool | ```el.isSvg()``` | tell if its SVG tag  |
+| bind | string:event_name,<br>function:value | this | ```el.bind('click',function(e){})``` |  |
+|  | object:events | this | ```el.bind({click:func1, dblclick:func2})``` |  |
 | unbind |  |  | TODO |
-| hide | - | this | el.hide(); |  |
-| show | - | this | el.show(); |  |
-| width | - | int | el.width(); |  |
-| height | - | int | el.height(); |  |
-| clone | Element:target[optional] | new Element | el.clone(document.body)<br>//clone and append to body | get a clone of this Element, or append a clone to somewhere |
-| unselectable | - | this | el.unselectable() | disable text selection of this element. |
+| hide | - | this | ```el.hide()``` |  |
+| show | - | this | ```el.show()``` |  |
+| width | - | int | ```el.width()``` |  |
+| height | - | int | ```el.height()``` |  |
+| clone | Element:target[optional] | new Element | ```el.clone(document.body);//clone and append to body``` | get a clone of this Element, or append a clone to somewhere |
+| unselectable | - | this | ```el.unselectable()``` | disable text selection of this element. |
 | animate | @See:[Animation](https://github.com/soyoes/liberjs/wiki/Animate-DOM-Element/) |  |  | |
-| hover | function:over<br>function:out | this | el.hover(overFunc,outFunc); |  |
-| fire | string:eventName | this | el.fire("click"); | TODO |
+| hover | function:over<br>function:out | this | ```l.hover(overFunc,outFunc)``` |  |
+| fire | string:eventName | this | ```el.fire("click")``` | TODO |
 
 ```Javascript
 var els = $(".myClass",function(el, i){
