@@ -2,9 +2,9 @@
 LiberJS 2.0 ideas
 
 # $conf
-
-	-redirect_ie9 	    // use $app.onUnsupported delegate method instead
-	query_all_layer     // TODO, find better way
+	-redirect_ie9 	    // use $app.onUnsupported delegate method instead :+1 
+	query_all_layer     // TODO, find better way, 
+            @+==> Element.prototype.find 
 	preload_image_path  // a relative path of big images/fonts/css to load before rendering
 	preload_images			// an array of images/fonts/css names
 	liber_path				//extenions js files path
@@ -30,6 +30,14 @@ LiberJS 2.0 ideas
 	String.prototype.startsWith 
 	String.prototype.endsWith
 	+?String.prototype.unserialize //$.unserialize, url str to obj
+        @+String.prototype.format = function() {
+           var args = arguments;
+           return this.replace(/\{(\d+)\}/g,function(m,i){ return args[i]; });
+        }
+        @+String.prototype.sprintf
+        @+String.prototype.escape
+        @+String.prototype.unescape
+       https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/startsWith
 
 	NodeList.prototype.each  
 	NodeList.prototype.callfunc //private
@@ -51,17 +59,20 @@ LiberJS 2.0 ideas
 	+?Object.prototype.serialize 	//$.serialize, obj/hash -> url str 
 	+?Object.prototype.clone 			//$.clone, copy an object
 	+?Object.prototype.extend 		//$.extend, override instance from another
+        @use static
+        @$.clone => var str = JSON.stringify(obj); return JSON.parse(str);
 
 # modules
 
-	db											//WebSQL & localStorage
-	dataset									//JS data array toolkit, to search, sort ...
-	net 										//common WebSocket client
-	oauth  									//common OAuth client
-	ui.calendar 						//PC calendar
+	db				//WebSQL & localStorage
+	dataset				//JS data array toolkit, to search, sort ...
+	net 				//common WebSocket client
+	oauth  				//common OAuth client
+	ui.calendar 			//PC calendar
 	+ui.mobile.calendar 		//Mobile calendar
-	+ui.form 								//PC FormView for render/validate/submit ...
-	+ui.mobile.form 				//Mobile FormView for render/validate/submit ...
+	+ui.form 			//PC FormView for render/validate/submit ...
+	+ui.mobile.form 		//Mobile FormView for render/validate/submit ...
+        @+ 写个范例
 	-date
 	-ie8
 	-layout.grids
@@ -71,8 +82,9 @@ LiberJS 2.0 ideas
 	-mapkies
 	-?safari 					
 	-ui.ext
-	-ui.froms
+	-ui.forms
 	-ui.slider
+
 
 # $
 	
@@ -85,20 +97,23 @@ LiberJS 2.0 ideas
 	$.isNumber
 	-$.empty  			//-> isEmpty
 	+$.isEmpty
+        @+$.isString
+        @+$.isObject
 
 	[Object]
 
-	-?$.keys					//=php array_keys
-	-?$.values				//=php array_keys
-	-?$.serialize 		//obj/hash -> url str 
-	-?$.clone 				//copy an object
-	-?$.extend 				//override instance from another
+	$.keys					//=php array_keys
+	$.values				//=php array_keys
+	$.serialize 		//obj/hash -> url str 
+	$.clone 				//copy an object
+        @=> JSON.stringify -> JSON.parse
+	$.extend 				//override instance from another
 	
 	[Array]
 	
-	-?$.unique
-	-?$.trim	
-	-?$.range		//get min, max value
+	$.unique
+	$.trim	
+	$.range		//get min, max value
 	-$.sort     //use official one
 
 	[String]
@@ -108,9 +123,9 @@ LiberJS 2.0 ideas
 	[System]
 
 	$.getArguments 	//js file arguments, e.g. <script src="liber.js?v=1234"/>, args={v:1234}
-	$.getCookie			//
-	$.preload 			//load js modules, images, css, fonts specified in $conf.
-	$.include 			//include another js file manually
+	$.getCookie	//
+	$.preload 	//load js modules, images, css, fonts specified in $conf.
+	$.include 	//include another js file manually
 
 	[Tools]
 	$.log 					//log action to server 
@@ -122,7 +137,7 @@ LiberJS 2.0 ideas
 
 	[Event]
 	-?$.keyCode 			//get keycode, use e.keyCode||e.which instead?
-	-?$.fire 					//move to Element.prototype?
+	$.fire 			     
 
 # -?$ui : merge with $?
 	-?hide		//move to Element.prototype?
@@ -141,6 +156,25 @@ LiberJS 2.0 ideas
 	-?rect 			//move to Element.prototype?
 	inRect 			//check if point in rect
 	cursor 			//get mouse position
+        @+pageOffset:function(){
+	     var supportPageOffset = window.pageXOffset !== undefined;
+	     var isCSS1Compat = ((document.compatMode || "") === "CSS1Compat");
+
+	     var x = supportPageOffset ? window.pageXOffset : isCSS1Compat ? document.documentElement.scrollLeft : document.body.scrollLeft;
+	     var y = supportPageOffset ? window.pageYOffset : isCSS1Compat ? document.documentElement.scrollTop : document.body.scrollTop;
+	     return { x:x, y:y };
+	};
+
+        @+$.scroll_to_visible = function(el) {
+	     var pageOffset = $ui.pageOffset();
+	     var page_rc    = { x:pageOffset.x, y:pageOffset.y, width: $ui.screenWidth(), height:$ui.screenHeight() };
+	     var el_rc   = $ui.rect(el);
+
+	     if(el_rc.top < page_rc.y) 
+		window.scrollTo(page_rc.x, el_rc.top - 50);
+	     else if((el_rc.top + el_rc.height) > (page_rc.y + page_rc.height))
+		 window.scrollTo(page_rc.x, el_rc.top - 20);
+	}
 	-title 			//set document title
 	addLayer		//add a layer(<article>) for xxx_view
 	removeLayer //remove a layer(<article>)
@@ -148,22 +182,24 @@ LiberJS 2.0 ideas
 	bringLayerToFront //bring a view's layer to front.
 	-popup
 	-popupClose
-	-??uploadWindow
+	uploadWindow
 
 # Element
 
 	+isSvg 			//check if this tag is SVG tag
 	addClass
 	removeClass
+        @+hasClass: function (cls) { return (' ' + this.className + ' ').indexOf(' ' + cls + ' ') > -1; },
 	css
 	attr
-	bind
-	unbind 		//TODO
-	clone   	//get a clone of this Element, or append a clone to somewhere
+	bind: 
+	unbind 		//TODO:
+	-clone   	//get a clone of this Element, or append a clone to somewhere
 	height
 	width
 	hide
 	show
+        rect 
 	unselectable //disable mouse selection
 	animate
 	hover
@@ -178,6 +214,7 @@ LiberJS 2.0 ideas
 	$radio    
 	$checkbox
 	$rules    //add css declaration to DOM
+          @ => $styles
 	-?? do we need <datalist> ? not work in safari
 
 # $app
@@ -189,44 +226,46 @@ LiberJS 2.0 ideas
 	-?*lastView 	//remove this?
 	-*layout 			//use overlay only
 	*__included 	//@TODO naming rules
-	*userId 			//@TODO naming rules
+	@-*userId 			//@TODO naming rules
 	*start_view 	//1st view
 	
 	+?*__packages 		//move __packages here, all packages to preload
-	+?*args 					//move __args to here, js arguments
+	+?*args 	        //move __args to here, js arguments
 	+?*__runtimeIdx 	//move __runtimeIdx here, runtime Element idx
 	+?*__layerIdx 		//move __layerIDX here, runtime layer index counter.
-	+?*__layers 			//move __layers here, runtime all layers. merge to $app.layers?
-	+?*__eventMatchers 				// move __eventMatchers here, supported eventtypes. move to $.fire?
- 	+?*__eventDefaultOptions  // move __eventDefaultOptions here, default event options, move to $.fire or $?
+	+?*__layers 		//move __layers here, runtime all layers. merge to $app.layers?
+	+?*__eventMatchers 	// move __eventMatchers here, supported eventtypes. move to $.fire?
+ 	+?*__eventDefaultOptions // move __eventDefaultOptions here, default event options, move to $.fire or $?
 
 	[methods]
 
-	start 					//start an app
-	loaded 					//if there is $app.load you have to exec this manualy
+	start 		//start an app
+	loaded 	        //if there is $app.onload you have to exec this manualy
 	preloaded     	//auto, after all contents preloaded
-	handle 					//handle messages from view, and decide what to do next, the core feature of $app.
-	trans						//view transition
-	loadView 				//load a view
-	drawView 				//draw a view after loaded
-	closeView 			//close a view.
+	handle 		//handle messages from view, and decide what to do next, the core feature of $app.
+	trans		//view transition
+	loadView 	//load a view
+	drawView 	//draw a view after loaded
+	closeView 	//close a view.
+        @+showView      //#9
 	
 	[delegates]
 	
 	onload  	//optional, if view need read its url arguments.
 	+onError  	//optional, to handle common errors for this $app
+            @handle, viewNotExists, HTTPerror, onUnsupported...
 	drawHeader 	//optional, draw common header
 	drawFooter 	//optional, draw common footer
 	-progressBar    //change to onLoadProgress
 	+onLoadProgress //optional, if there is preload contents, and your want to show progress, then implement this method
-        +onUnsupported  //be triggered if current browser is unsupported
+        @-onUnsupported  //be triggered if current browser is unsupported
 
 # $controller
 
 	loaded  // if there is xxx_view.onload , you need to exec this inside onload after loading.
 	close   // close itself
-	redirect //redirect to other view
-	enhance	// extend xxx_view from $controller, NEVER DO this yourself.
+	@-redirect // redirect to other view
+	enhance  // extend xxx_view from $controller, NEVER DO this yourself.
 
 # -?$history  //merge with $app.views? to handle back button of browser.
 
