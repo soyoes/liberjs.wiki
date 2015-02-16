@@ -30,10 +30,7 @@ LiberJS 2.0 ideas
 	String.prototype.startsWith 
 	String.prototype.endsWith
 	+?String.prototype.unserialize //$.unserialize, url str to obj
-        @+String.prototype.format = function() {
-           var args = arguments;
-           return this.replace(/\{(\d+)\}/g,function(m,i){ return args[i]; });
-        }
+        @+String.prototype.format
         @+String.prototype.sprintf
         @+String.prototype.escape
         @+String.prototype.unescape
@@ -143,11 +140,11 @@ LiberJS 2.0 ideas
 	-?hide		//move to Element.prototype?
 	-?show 		//move to Element.prototype?
 	-?toggle 	//move to Element.prototype? OR remove
-	-?height  //move to Element.prototype?
+	-?height        //move to Element.prototype?
 	-?width 	//move to Element.prototype?
-	-?remove  //move to Element.prototype?
-	-?insertBefore //move to Element.prototype?
-	-?insertAfter  //move to Element.prototype?
+	-?remove        //move to Element.prototype?
+	-?insertBefore  //move to Element.prototype?
+	-?insertAfter   //move to Element.prototype?
 	-?unselectable  //move to Element.prototype?
 
 	documentHeight
@@ -156,25 +153,9 @@ LiberJS 2.0 ideas
 	-?rect 			//move to Element.prototype?
 	inRect 			//check if point in rect
 	cursor 			//get mouse position
-        @+pageOffset:function(){
-	     var supportPageOffset = window.pageXOffset !== undefined;
-	     var isCSS1Compat = ((document.compatMode || "") === "CSS1Compat");
+        @+pageOffset
+        @+$.scroll_to_visible
 
-	     var x = supportPageOffset ? window.pageXOffset : isCSS1Compat ? document.documentElement.scrollLeft : document.body.scrollLeft;
-	     var y = supportPageOffset ? window.pageYOffset : isCSS1Compat ? document.documentElement.scrollTop : document.body.scrollTop;
-	     return { x:x, y:y };
-	};
-
-        @+$.scroll_to_visible = function(el) {
-	     var pageOffset = $ui.pageOffset();
-	     var page_rc    = { x:pageOffset.x, y:pageOffset.y, width: $ui.screenWidth(), height:$ui.screenHeight() };
-	     var el_rc   = $ui.rect(el);
-
-	     if(el_rc.top < page_rc.y) 
-		window.scrollTo(page_rc.x, el_rc.top - 50);
-	     else if((el_rc.top + el_rc.height) > (page_rc.y + page_rc.height))
-		 window.scrollTo(page_rc.x, el_rc.top - 20);
-	}
 	-title 			//set document title
 	addLayer		//add a layer(<article>) for xxx_view
 	removeLayer //remove a layer(<article>)
