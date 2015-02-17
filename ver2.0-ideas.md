@@ -34,7 +34,7 @@ LiberJS 2.0 ideas
         @+String.prototype.sprintf
         @+String.prototype.escape
         @+String.prototype.unescape
-       https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/startsWith
+        https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/startsWith
 
 	NodeList.prototype.each  
 	NodeList.prototype.callfunc //private
@@ -47,18 +47,6 @@ LiberJS 2.0 ideas
 	NodeList.prototype.addClass
 	NodeList.prototype.removeClass
 
-	+?Array.prototype.range  //get max/min values of arr
-	+?Array.prototype.unique //=php array_unique
-	+?Array.prototype.trim	 //remove empty elements
-
-	+?Object.prototype.keys 		 	//$.keys, =php array_keys
-	+?Object.prototype.values			//$.values, =php array_values
-	+?Object.prototype.serialize 	//$.serialize, obj/hash -> url str 
-	+?Object.prototype.clone 			//$.clone, copy an object
-	+?Object.prototype.extend 		//$.extend, override instance from another
-        @use static
-        @$.clone => var str = JSON.stringify(obj); return JSON.parse(str);
-
 # modules
 
 	db				//WebSQL & localStorage
@@ -69,7 +57,7 @@ LiberJS 2.0 ideas
 	+ui.mobile.calendar 		//Mobile calendar
 	+ui.form 			//PC FormView for render/validate/submit ...
 	+ui.mobile.form 		//Mobile FormView for render/validate/submit ...
-        @+ 写个范例
+            @+ Need example & document.
 	-date
 	-ie8
 	-layout.grids
