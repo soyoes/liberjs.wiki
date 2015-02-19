@@ -229,13 +229,14 @@ LiberJS 2.0 ideas
 	onStop          //optional, be triggered after $app.stop called
 	+onError  	//optional, to handle common errors for this $app, such as unsupported, view_not_exists
             @handle, viewNotExists, HTTPerror, onUnsupported...
-                        *invalid_child_error : failed to insert child using $e
-                        *http_parse_error : response data cannot parse to json
-                        *http_server_error : response code from server is not 200
-                        *unsupported_error : browser is not supported.
-                        *app_include_error : failed to load modules using $.include.
-                        *event_fire_error : failed to fire event
-                        *view_not_exists_error : failed to init view($controller) object
+                *invalid_child_error : failed to insert child using $e
+                *http_parse_error : response data cannot parse to json
+                *http_server_error : response code from server is not 200
+                *unsupported_error : browser is not supported.
+                *app_include_error : failed to load modules using $.include.
+                *event_fire_error : failed to fire event
+                *view_not_exists_error : failed to init view($controller) object
+                *no_start_view_error : no $app.start_view & $conf.default_view
 
 	drawHeader 	//optional, draw common header
 	drawFooter 	//optional, draw common footer
