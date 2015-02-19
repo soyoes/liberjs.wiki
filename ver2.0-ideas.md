@@ -210,7 +210,7 @@ LiberJS 2.0 ideas
 	[methods]
 
 	start 		//start an app
-        @+stop          //stop load process and remove all views
+	+stop          //stop load process and remove all views
 	loaded 	        //if there is $app.onload you have to exec this manualy
 	preloaded     	//auto, after all contents preloaded
 	handle 		//handle messages from view, and decide what to do next, the core feature of $app.
@@ -218,18 +218,17 @@ LiberJS 2.0 ideas
 	loadView 	//load a view
 	drawView 	//draw a view after loaded
 	closeView 	//close a view.
-        @+showView      //#9
+        +showView      //#9
 	
 	[delegates]
 	
 	onload  	//optional, if view need read its url arguments.
-	+onError  	//optional, to handle common errors for this $app
+	+onError  	//optional, to handle common errors for this $app, such as unsupported, view_not_exists
             @handle, viewNotExists, HTTPerror, onUnsupported...
 	drawHeader 	//optional, draw common header
 	drawFooter 	//optional, draw common footer
 	-progressBar    //change to onLoadProgress
 	+onLoadProgress //optional, if there is preload contents, and your want to show progress, then implement this method
-        @-onUnsupported  //be triggered if current browser is unsupported
 
 # $controller
 
