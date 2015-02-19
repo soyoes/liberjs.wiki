@@ -223,6 +223,7 @@ LiberJS 2.0 ideas
 	[delegates]
 	
 	onload  	//optional, if view need read its url arguments.
+        onStop          //optional, be triggered after $app.stop called
 	+onError  	//optional, to handle common errors for this $app, such as unsupported, view_not_exists
             @handle, viewNotExists, HTTPerror, onUnsupported...
 	drawHeader 	//optional, draw common header
