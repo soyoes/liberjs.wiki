@@ -174,6 +174,8 @@ LiberJS 2.0 ideas
 	animate
 	hover
 	+fire     //trigger an event
+	+before //insertBefore
+	+after //insertAfter
 
 # Render
 
