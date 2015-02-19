@@ -169,7 +169,8 @@ LiberJS 2.0 ideas
 	hide
 	show
         rect 
-	unselectable //disable mouse selection
+	-unselectable //disable mouse selection, use .selectable instead
+        +selectable(value) //value = true="all"|false="none|"text"|"element"
 	animate
 	hover
 	+fire     //trigger an event
