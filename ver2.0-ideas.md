@@ -206,9 +206,11 @@ LiberJS 2.0 ideas
 	+?*__eventMatchers 	// move __eventMatchers here, supported eventtypes. move to $.fire?
  	+?*__eventDefaultOptions // move __eventDefaultOptions here, default event options, move to $.fire or $?
 
+
 	[methods]
 
 	start 		//start an app
+        @+stop          //stop load process and remove all views
 	loaded 	        //if there is $app.onload you have to exec this manualy
 	preloaded     	//auto, after all contents preloaded
 	handle 		//handle messages from view, and decide what to do next, the core feature of $app.
