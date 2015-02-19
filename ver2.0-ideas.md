@@ -240,12 +240,38 @@ LiberJS 2.0 ideas
 	+onLoadProgress //optional, if there is preload contents, and your want to show progress, then implement this method
 
 # $controller
-
+	
+	[attrs]
+	layer // the <article> tag
+	name // required, name of the controller.
+	params // parameters from url
+	noHeader //0|1 
+	noFooter //0|1
+	header //the <header> tag
+	content //the <section> tag
+	footer //the <footer> tag
+	-wrapper //remove view.wrapper, use view.content instead
+	reusable //if this view should be rendered(drawContent|drawHeader|drawFooter) every time. 
+	__enhanced // weather this view object is extend from $controller.
+	
+	[method]
 	loaded  // if there is xxx_view.onload , you need to exec this inside onload after loading.
 	close   // close itself
 	@-redirect // redirect to other view
 	enhance  // extend xxx_view from $controller, NEVER DO this yourself.
+	clear(header=1,content=1,footer=1) //clear contents
 
+	[delegate]
+	drawHeader
+	drawContent
+	drawFooter
+	-onload
+	+onLoad
+	-onclose
+	+onClose
+	+onActive //work with view.reusable
+	+onInactive //work with view.reusable
+	
 # -?$history  //merge with $app.views? to handle back button of browser.
 
 	*views  
