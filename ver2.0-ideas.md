@@ -237,7 +237,7 @@ LiberJS 2.0 ideas
                 *event_fire_error : failed to fire event
                 *view_not_exists_error : failed to init view($controller) object
                 *no_start_view_error : no $app.start_view & $conf.default_view
-
+                *unsupported_url_type_error : wrong params sent to $app.loadView
 	drawHeader 	//optional, draw common header
 	drawFooter 	//optional, draw common footer
 	-progressBar    //change to onLoadProgress
