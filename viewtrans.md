@@ -66,3 +66,25 @@ var pop_view={
     }
 };
 ```
+
+## 3.Function URL
+```Javascript 
+var global_func_1 = function(){console.log("globel_func_1");}
+
+var some_view={
+    name : "some_view",
+    drawContent:function(wrapper){
+        $h2("The 1st View",wrapper);
+
+        /* syntax : url : ~FUNCTION_NAME */
+        $label({html:"Call global function with URL",url:"~global_func_1"},wrapper);
+
+        /* syntax : url : ~OWNER_OBJECT_NAME.METHOD_NAME */
+        $label({html:"Call method with URL",url:"~some_view.some_method"},wrapper);
+    },
+    some_method : function(){
+       console.log("some_view.some_method");
+    }
+};
+
+
