@@ -8,10 +8,14 @@ var first_view={
     drawContent:function(wrapper){
         $h2("The 1st View",wrapper);
 
-        /* 1st way : Transition with URL */
+        /* 1st way : Transition with URL 
+            syntax : url : VIEW_NAME?PARAETER_LIST
+        */
         $label({html:"Goto 2nd view with URL",url:'second_view?a=1&b=2'},wrapper);
 
-        /* 2nd way : Transition with click event */
+        /* 2nd way : Transition with click event 
+            syntax : $app.openView("VIEW_NAME?PARAMETER_LIST")
+        */
         $label({html:"Goto 2nd view with click event"},wrapper).bind('click',function(e){
             $app.openView("second_view?a=1&b=2");
         });
@@ -36,12 +40,17 @@ var first_view={
     drawContent:function(wrapper){
         $h2("The 1st View",wrapper);
 
-        /* 1st way : Popup with URL */
+        /* 1st way : Popup with URL 
+            syntax : url : VIEW_NAME@?PARAETER_LIST
+        */
         $label({html:"Popup with URL"},wrapper).bind('click',function(e){
             $app.openView("second_view@?a=1&b=2");
         });
 
-        /* 2nd way : Popup with click event */
+        /* 2nd way : Popup with click event  
+            syntax : $app.openView("VIEW_NAME?PARAETER_LIST",true);
+            syntax : $app.openView("VIEW_NAME@?PARAETER_LIST");
+        */
         $label({html:"Popup with click event"},wrapper).bind('click',function(e){
             $app.openView("second_view?a=1&b=2",true);
         });
