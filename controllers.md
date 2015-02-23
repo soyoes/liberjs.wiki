@@ -11,7 +11,7 @@ var my_view = {
         $h3("Hello world",wrapper);
     },
 }
-``
+```
 
 
 ### Properties
