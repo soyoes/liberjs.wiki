@@ -1,7 +1,7 @@
 
 # View Transitions
 
-1. Transition
+## 1. Transition
 ```Javascript
 var first_view={
     name : "first_view",
@@ -28,7 +28,7 @@ var second_view={
 ```
 
 
-2. Popup
+## 2. Popup
 ```Javascript 
 var first_view={
     name : "first_view",
