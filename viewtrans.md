@@ -1,7 +1,22 @@
 
 # View Transitions
 
-## 1. Transition (WILL update history)
+* [Transition](#trans)
+  * : @example : {url:"my_view?name=aaa&value=bbb"}
+  * : @example : $app.openView("my_view?name=aaa&value=bbb");
+* [Popup](#pop)
+  * : @example : {url:"my_view@?name=aaa&value=bbb"}
+  * : @example : $app.openView("my_view?name=aaa&value=bbb",true);
+  * : @example : $app.openView("my_view@?name=aaa&value=bbb");
+* [Call Function](#func)
+  * : @example : {url:"~my_global_func"}
+  * : @example : {url:"~my_view.my_method"}
+* [Close view](#close)
+  * : @example : {url:"~my_view.close"}
+  * : @example : .bind('click',this.close)
+
+
+## <a name="trans"></a>1. Transition (WILL update history)
 ```Javascript
 var first_view={
     name : "first_view",
@@ -33,7 +48,7 @@ var second_view={
 ```
 
 
-## 2. Popup (WILL NOT update history)
+## <a name="pop"></a>2. Popup (WILL NOT update history)
 ```Javascript 
 var first_view={
     name : "first_view",
@@ -67,7 +82,7 @@ var pop_view={
 };
 ```
 
-## 3.Function URL
+## <a name="func"></a>3.Function URL
 ```Javascript 
 var global_func_1 = function(){console.log("globel_func_1");}
 
@@ -86,5 +101,24 @@ var some_view={
        console.log("some_view.some_method");
     }
 };
+
+
+## <a name="close"></a>4.Close View
+```Javascript 
+var some_view={
+    name : "some_view",
+    drawContent:function(wrapper){
+        $h2("The 1st View",wrapper);
+
+        /* close with URL */
+        $label({html:"Close me with URL",url:"~some_view.close"},wrapper);
+
+        /* close with click event */
+        $label({html:"Close me with click event"},wrapper).bind('click',this.close);
+    }
+};
+
+
+
 
 
