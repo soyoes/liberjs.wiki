@@ -18,7 +18,7 @@
 ## Application & View Controllers
 * [The Application](https://github.com/soyoes/liberjs/wiki/app)
 * [View Controllers](https://github.com/soyoes/liberjs/wiki/controllers)
-* [View Transition](https://github.com/soyoes/liberjs/wiki/viewtrans)
+* [View Transition & History](https://github.com/soyoes/liberjs/wiki/viewtrans)
 
 ## Utilities
 * [Common Utilities](https://github.com/soyoes/liberjs/wiki/utilities)
