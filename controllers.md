@@ -1,13 +1,19 @@
 
 # View Transitions
 
-1. Transition with URL
+1. Transition
 ```Javascript
 var first_view={
     name : "first_view",
     drawContent:function(wrapper){
         $h2("The 1st View",wrapper);
-        $label({html:"GO TO 2nd View",url:'second_view?a=1&b=2'},wrapper);
+        /* Transition with URL */
+        $label({html:"Goto 2nd view with URL",url:'second_view?a=1&b=2'},wrapper);
+
+        /* Transition with click event */
+        $label({html:"Goto 2nd view with click event"},wrapper).bind('click',function(e){
+            $app.openView("second_view?a=1&b=2");
+        });
     }
 };
 
@@ -22,7 +28,7 @@ var second_view={
 ```
 
 
-2. Transition with click event.
+2. Popup
 ```Javascript 
 var first_view={
     name : "first_view",
@@ -34,8 +40,8 @@ var first_view={
     }
 };
 
-var second_view={
-    name : "second_view",
+var pop_view={
+    name : "pop_view",
     drawContent:function(wrapper){
         h2("The 2nd View",wrapper);
         h4("a="+this.params.a,wrapper);
