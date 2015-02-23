@@ -101,7 +101,7 @@ var some_view={
        console.log("some_view.some_method");
     }
 };
-
+```
 
 ## <a name="close"></a>4.Close View
 ```Javascript 
@@ -118,7 +118,4 @@ var some_view={
     }
 };
 
-
-
-
-
+```
