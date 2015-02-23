@@ -13,27 +13,29 @@ var my_view = {
 }
 ```
 
-
 ### Properties
-  * views
-  * last_view
-  * start_view
+  * name
+  * noHeader
+  * noFooter
+  * reusable
+  * params
+  * layer
+  * header
+  * content
+  * footer
 
 ### Method
-  * start
-  * stop
+  * close
   * loaded
-  * openView
-  * closeView
-  * bringViewToFront
-  * hideOthers
+  * clear(TODO)
+  * bringToFront
 
 ### Delegate methods
   * onLoad
-  * onLoadProgress
+  * onClose
+  * onActive
+  * onInactive
   * drawHeader
+  * drawContent
   * drawFooter
-  * onError
 
-### Reserved methods/property keywords
-  handle, trans, preloaded, __included
