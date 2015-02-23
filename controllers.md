@@ -7,6 +7,7 @@ var first_view={
     name : "first_view",
     drawContent:function(wrapper){
         $h2("The 1st View",wrapper);
+
         /* Transition with URL */
         $label({html:"Goto 2nd view with URL",url:'second_view?a=1&b=2'},wrapper);
 
