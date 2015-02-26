@@ -30,7 +30,6 @@
 
 Name | Description | Default value | Required?
 ----|----|----|----
-query_all_layer | TODO, find better way | true | NO
 preload_image_path | a relative path of big images/fonts/css to load before rendering | | NO
 preload_images | an array of images/fonts/css names | | NO
 liber_path | extenions js files path | | NO
