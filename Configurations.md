@@ -12,7 +12,6 @@
         modules     : ["liber.ui.forms","liber.db"],
         image_path  : "/images/",
         liber_path  : "/js/",
-        query_all_layer : true,
         http_host   : "http://yourhost"
     };
     </script>
