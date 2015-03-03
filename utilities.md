@@ -3,6 +3,7 @@
   * $.isFunc
   * $.isBool
   * $.isElement
+  * $.isNodeList
   * $.isNumber
   * $.isString
   * $.isObject
