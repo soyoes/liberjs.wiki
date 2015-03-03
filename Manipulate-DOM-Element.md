@@ -18,7 +18,7 @@
 | width | - | int | ```el.width()``` |  |
 | height | - | int | ```el.height()``` |  |
 | clone | Element:target[optional] | new Element | ```el.clone(document.body);//clone and append to body``` | get a clone of this Element, or append a clone to somewhere |
-| unselectable | - | this | ```el.unselectable()``` | disable text selection of this element. |
+| selectable | bool | this | ```el.selectable(false)``` | disable text selection of this element.true means selectable |
 | animate | @See:[Animation](https://github.com/soyoes/liberjs/wiki/Animate-DOM-Element/) |  |  | |
 | hover | function:over<br>function:out | this | ```l.hover(overFunc,outFunc)``` |  |
 | fire | string:eventName | this | ```el.fire("click")``` | TODO |
