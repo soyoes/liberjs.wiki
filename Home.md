@@ -32,3 +32,6 @@
 * [WebSocket Connections](https://github.com/soyoes/liberjs/wiki/WebSocket)
 * [Add & Load Your Own Extensions](https://github.com/soyoes/liberjs/wiki/extensions)
 
+## Coding Conventions
+* [Coding Conventions](https://github.com/soyoes/liberjs/wiki/conventions)
+
