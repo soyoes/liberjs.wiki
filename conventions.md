@@ -41,7 +41,7 @@ var my_view = {
     drawContent: function(w,l){ //DO drawing logic only
         if($this.data)
         for(var i=0,d;d=$this.data[i];i++){
-           $div(d,$this.wrapper);
+           $div(d,w);
         }
     }
 };
