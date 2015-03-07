@@ -49,3 +49,25 @@ var my_view = {
 
 ```
 
+# UI Parts
+
+### 自定义部品
+```Javascript
+//BAD Example
+var MyRadio = function(opts,target){
+   this.dom = $div({},target);
+   this.width = opts.width||100;
+   return this.dom;
+}
+
+var r = new MyRadio({width:120}, document.body);
+
+//GOOD Example
+var $my_radio = function(opts,target){
+   opts.width=opts.width||100;
+   return $div(opts,target);
+}
+
+$my_radio({width:120},document.body);
+
+```
