@@ -245,7 +245,7 @@ var some_popup_view = {
 
 $app.openView("some_popup_view?id=1",true); //open as popup.
 //OR
-$span({html:"Open Me", url:"some_popup_view?id=1"})
+$span({html:"Open Me", url:"some_popup_view@?id=1"})
 ----
 /*CSS*/
 .some_popup_view{width:100vw,height:100vh}
