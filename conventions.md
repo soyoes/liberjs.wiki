@@ -73,6 +73,16 @@ var my_view = {
 
 # CSS
 
+### ClassName
+```CSS
+.myClass{} //BAD
+.MyClass{} //BAD
+.my_class{} //BAD
+
+.my-class{} //GOOD Convention
+```
+
+### TagName VS ClassName
 ```Javascript
 //BAD : TOO many classes to maintenance
 $div([
