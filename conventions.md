@@ -87,6 +87,8 @@ $div([
 ],wrapper).attr({"class":"my-class"});
 
 //GOOD : use more tagnames instead of DIV.classNames
+//GOOD : other dev only needs to remenber the name of 'my-class'
+//GOOD : reduce much more character numbers of your code. 
 $ul([
     $li(),
     $li(),
@@ -104,7 +106,6 @@ $ul([
 .my-class li:last-child{}
 .my-class dl{}
 .my-class dd{}
-/* GOOD : other dev only needs to remenber the name of 'my-class' */
 ```
 
 # UI Parts
