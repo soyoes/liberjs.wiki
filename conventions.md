@@ -148,6 +148,16 @@ $div([
         $div({"class":"bar-item-3"}),
     ]).attr({"class":"bar-class"}),
 ],wrapper).attr({"class":"my-class"});
+----
+/*CSS*/
+.my-class{}
+.my-class .sub-class1{}
+.my-class .sub-class2{}
+.my-class .sub-class3{}
+.my-class .bar-class{}
+.my-class .bar-class .bar-item-1{}
+.my-class .bar-class .bar-item-2{}
+.my-class .bar-class .bar-item-3{}
 
 //GOOD : use more tagnames instead of DIV.classNames
 //GOOD : other dev only needs to remenber the name of 'my-class'
