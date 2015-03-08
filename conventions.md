@@ -107,7 +107,7 @@ $ul([
        $dd(),
        $dd(),
        $dd(),
-    )]),
+    ])),
 ],wrapper).attr({'class':'my-class'})
 ----
 /*CSS*/
