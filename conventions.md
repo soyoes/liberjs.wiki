@@ -71,6 +71,40 @@ var my_view = {
 
 ```
 
+### Header & Footer
+```Javascript
+//BAD
+var my_view = {
+    name:"my_view",
+    drawContent:function(w,l){
+        var header = $div($h1("my title"),w).attr({id:"header"});//BAD
+        var mylist = $ul({id:"some-list"},w);
+        for(var i=0,d;d=$this.data[i];i++)
+            $li(d.name,mylist);
+        var footer = $div($label("Copyright @liberjs 2015"),w).attr({id:"footer"});//BAD
+    }
+};
+
+//GOOD : DO NOT draw header/footer yourself. 
+//whatever you use drawHeader/drawFooter it will be called anyway.
+//let the right delegate do their right jobs. 
+var my_view = {
+    name:"my_view",
+    drawHeader:function(header){
+        $h1("my title",header);
+    },
+    drawContent:function(w,l){
+        var mylist = $ul({id:"some-list"},w),
+        for(var i=0,d;d=$this.data[i];i++)
+            $li(d.name,mylist);
+    },
+    drawFooter:function(footer){
+        $label("Copyright @liberjs 2015",footer);
+    },
+};
+
+```
+
 # CSS
 
 ### ClassName
