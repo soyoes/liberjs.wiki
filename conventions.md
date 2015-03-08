@@ -175,10 +175,11 @@ $ul([
 ----
 /*CSS*/
 .my-class {}
-.my-class li{}
-.my-class li:last-child{}
+.my-class li{}/*sub-class*/
+.my-class li:last-child{}/*bar-class*/
 .my-class dl{}
-.my-class dd{}
+.my-class dd{}/*bar-items*/
+/*You only need to remember 1 class, that is "my-class"*/
 ```
 
 # 4.UI Parts
