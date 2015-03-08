@@ -165,6 +165,11 @@ var popup = new Popup({id:1});
 popup.show(); //You need to let someone remember this var(popup). Or you can not close it.
 
 //GOOD
+//Easy to maintenance, because all views has same delegates.
+//Works GOOD with render functions like $div()... using my_view.layer , my_view.content, my_view.header ...
+//You don't have to write show()/close(), control history yourself.
+//NO this problem
+//There is only 1 instance of this view in the world. so its save more memory.
 var some_popup_view = {
     name : "some_popup_view",
     onLoad : function(params){
