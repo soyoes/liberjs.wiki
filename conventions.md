@@ -215,7 +215,7 @@ section{}
 footer{}
 
 /*Styles for each view*/
-.my_view {} /*&lt;article class="my_view"&gt; */
+.my_view {} /*<article class="my_view"> */
 .my_view header{}
 .my_view section{}
 .my_view footer{}
