@@ -248,8 +248,8 @@ $app.openView("some_popup_view?id=1",true); //open as popup.
 $span({html:"Open Me", url:"some_popup_view@?id=1"})
 ----
 /*CSS*/
-.some_popup_view {width:100vw,height:100vh}
-.some_popup_view section{width:50vw,height:50vh;position:absolute;}
+.some_popup_view {width:100vw,height:100vh !important;}
+.some_popup_view section{width:50vw,height:50vh !important;position:absolute;}
 
 ```
 
