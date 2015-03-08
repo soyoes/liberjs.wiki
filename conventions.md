@@ -86,7 +86,8 @@ var my_view = {
 ### 2.2 Header & Footer
 ```Javascript
 //BAD
-//drawHeader, drawContent, drawFooter原本就是分开的，目的是header和footer可能是共同的，而content肯定是各不相同的
+//drawHeader, drawContent, drawFooter原本就是分开的，
+//目的是header和footer可能是共同的，而content肯定是各不相同的
 var my_view = {
     name:"my_view",
     drawContent:function(w,l){
@@ -115,6 +116,16 @@ var my_view = {
         $label("Copyright @liberjs 2015",footer);
     },
 };
+
+```
+
+### Override reserved keywords
+There are 4 reserved keywords in each $controller instance.
+```Javascript
+//BAD
+var my_view = {
+    
+}
 
 ```
 
