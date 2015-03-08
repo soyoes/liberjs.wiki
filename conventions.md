@@ -304,6 +304,44 @@ $div({html:"TO SOME VIEW",url:"some_view?param1=value1"}, wrapper);
 
 ```
 
+### 4.4 Form
+```Javascript
+//BAD
+my_view = {
+    name:"my_view",
+    drawContent:function(w){
+        var form = $div([
+            $div($input({id:"email", value:""})),
+            $div($input({id:"pass", value:""})),
+            $div($button({type:"submit", value:"submit"}).bind("click",function(e){
+                 var data = {
+                     email : $id("email").value(),
+                     pass : $id("pass").value(),
+                 };
+            })),
+        ],w);
+    }
+}
+
+//GOOD 1 : use form instead of Query
+my_view = {
+    name:"my_view",
+    drawContent:function(w){
+        $this.form = $form([
+            $div($input({name:"email", value:""})),
+            $div($input({name:"pass", value:""})),
+            $div($button({type:"submit", value:"submit"}).bind("click",function(e){
+                 var data = {
+                     email : $this.form.email.value(),
+                     pass : $this.form.pass.value(),
+                 };
+            })),
+        ],w);
+    }
+}
+
+```
+
 # 5.Events
 
 ### 5.1 send parameters.
