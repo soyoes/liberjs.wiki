@@ -121,10 +121,10 @@ var my_view = {
 
 ### Override reserved keywords
 There are 4 reserved keywords in each $controller instance.
-* layer : the outer tag of <article>
-* header : the outer tag of <header>
-* content : the outer tag of <content>
-* footer : the outer tag of <footer>
+* layer : the outer tag of &lt;article&gt;
+* header : the outer tag of &lt;header&gt;
+* content : the outer tag of &lt;content&gt;
+* footer : the outer tag of &lt;footer&gt;
 ```Javascript
 //BAD
 var my_view = {
