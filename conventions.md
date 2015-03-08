@@ -46,6 +46,7 @@ $div("Hello world");
 
 ```Javascript
 //BAD example
+//绘图的逻辑跟初始化的逻辑一定不要混。
 var my_view = {
     name : "my_view",
     drawContent: function(w,l){
@@ -61,6 +62,8 @@ var my_view = {
 };
 
 //GOOD example
+//初始化一律用onLoad
+//drawHeader, drawFooter, drawContent,就只负责画图
 var my_view = {
     name : "my_view",
     onLoad : function(params){   //Init or load data here.
@@ -83,6 +86,7 @@ var my_view = {
 ### 2.2 Header & Footer
 ```Javascript
 //BAD
+//drawHeader, drawContent, drawFooter原本就是分开的，目的是header和footer可能是共同的，而content肯定是各不相同的
 var my_view = {
     name:"my_view",
     drawContent:function(w,l){
