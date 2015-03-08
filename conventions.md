@@ -202,6 +202,10 @@ $ul([
 .my-class dd{}/*bar-items*/
 /*You only need to remember 1 class, that is "my-class"*/
 ```
+* Examples
+![sample2](https://cloud.githubusercontent.com/assets/1071779/6548379/d615fefc-c639-11e4-9a56-ced87c61cd06.png)
+
+
 
 ### 3.4 Controller's style
 
