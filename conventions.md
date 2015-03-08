@@ -232,7 +232,7 @@ $div("TO SOME VIEW", wrapper).bind('click', some_view.show);
 
 //GOOD
 $div({html:"TO SOME VIEW",url:"some_view?param1=value1"}, wrapper);
-``
+```
 
 # Events
 
