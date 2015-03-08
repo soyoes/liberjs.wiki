@@ -116,6 +116,16 @@ var my_view = {
 .my-class{} //GOOD Convention
 ```
 
+### Image Path in CSS
+```CSS
+/*BAD*/
+/*You don't know if images files is in the same server with css files*/
+.my-class{background-image:url(../images/myimg.png);}
+
+/*GOOD*/
+.my-class{background-image:url(/images/myimg.png);}
+```
+
 ### TagName VS ClassName
 ```Javascript
 //BAD : TOO many classes to maintenance
