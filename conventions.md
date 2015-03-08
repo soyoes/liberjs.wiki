@@ -348,3 +348,12 @@ my_view = {
 ```Javascript
 
 ```
+
+# 6.Others
+
+### Avoid [this] in most of the case.
+
+there are only 2 places to use this safety.
+* Element.prototype.myExt = function(){ /*here*/ }
+* var MyClass = function(){ /*here*/ }
+
