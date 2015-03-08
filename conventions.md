@@ -121,10 +121,16 @@ var my_view = {
 
 ### Override reserved keywords
 There are 4 reserved keywords in each $controller instance.
+* layer : the outer tag of <article>
+* header : the outer tag of <header>
+* content : the outer tag of <content>
+* footer : the outer tag of <footer>
 ```Javascript
 //BAD
 var my_view = {
-    
+    drawContent:function(w,l){
+        $this.content = $div({id:"content"},w); //BAD, overriding an exist property may lead to unexpected errors.
+    }
 }
 
 ```
