@@ -228,6 +228,14 @@ footer{}
 var MyRadio = function(opts,target){
    this.dom = $div({},target);
    this.width = opts.width||100;
+   var _this = this;
+   this.dom.bind("click", function(e){
+     console.log(_this.width); //BAD, you get error
+   });
+   this.dom.onclick = this.clickHandler;
+   this.clickHandler=funciton(e){
+     console.log(_this.width); //OK, but you did many inefficiency works
+   }
    return this.dom;
 }
 
