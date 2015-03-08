@@ -356,4 +356,36 @@ my_view = {
 there are only 2 places to use this safety.
 * Element.prototype.myExt = function(){ /*here*/ }
 * var MyClass = function(){ /*here*/ }
+```Javascript
+//BAD
+my_view = {
+  drawContent:function(w){
+    this.id = 1; //OK, because all delegate methods is executed by call/apply
+                 //BUT you are working inside a scope of object instance but not class declaration.
+    var _this = this;
+    this.div = $div("test me",w).bind('click', function(e){
+       this.id="a" ; //OK bind is called with call/apply and this=the Element you clicked 
+       _this.id = 2; //BAD
+       $this.id = 3; //GOOD , $this always means current view.
+    })
+  }
+}
+
+//OK
+Element.prototype.extfunc = function(){
+  this.nickname = "test me"; //OK, you are working inside class declaration.
+}
+
+//OK
+var MyClass = function(){
+  this.nickname = "test me"; //OK, you are working inside class declaration.
+  var _this = this;
+  this.dom = $div().bind("click",function(e){
+    console.log(this.nickname) //OK, but this means this.dom
+    console.log(_this.nickname) //undefined, once bind func is called, you are working outside the declaration.
+  });
+}
+
+
+```
 
