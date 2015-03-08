@@ -238,7 +238,10 @@ var r = new MyRadio({width:120}, document.body);
 //DOMElement works better with $e $div ....
 var $my_radio = function(opts,target){
    opts.width=opts.width||100;
-   return $div(opts,target);
+   var dom = $div(opts,target); //dom remembers all opts for you.
+   dom.bind("click", function(e){
+      console.log(this.width); //OK. this means dom.(the Element that be clicked)
+   });
 }
 
 $my_radio({width:120},document.body);
@@ -381,8 +384,8 @@ var MyClass = function(){
   this.nickname = "test me"; //OK, you are working inside class declaration.
   var _this = this;
   this.dom = $div().bind("click",function(e){
-    console.log(this.nickname) //OK, but this means this.dom
-    console.log(_this.nickname) //undefined, once bind func is called, you are working outside the declaration.
+    console.log(this.nickname) //BAD, this means this.dom
+    console.log(_this.nickname) //BAD, undefined, once bind func is called, you are working outside the declaration.
   });
 }
 
