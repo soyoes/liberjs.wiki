@@ -1,4 +1,14 @@
-#HTML
+#HTML/Render
+
+### Attr()
+```Javascript
+//BAD
+$div({id:1},wrapper).attr({className:"myClass"});
+
+//GOOD : use short name ("class") instead of longer name className
+//GOOD : set attributes in 1 statement instead of 2.
+$div({id:1,"class":"myClass"},wrapper);
+```
 
 ### UL-LI
 ```Javascript
@@ -8,6 +18,7 @@ $ul([
    $input(), //BAD, ul takes li as child.
 ])
 ```
+
 
 # Controller
 
