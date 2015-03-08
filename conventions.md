@@ -132,6 +132,8 @@ var MyRadio = function(opts,target){
 var r = new MyRadio({width:120}, document.body);
 
 //GOOD Example
+//return DOMElement instead of your Classes.
+//DOMElement works better with $e $div ....
 var $my_radio = function(opts,target){
    opts.width=opts.width||100;
    return $div(opts,target);
