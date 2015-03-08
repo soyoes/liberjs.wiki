@@ -1,6 +1,6 @@
 #HTML/Render
 
-### Attr()
+### attr()
 ```Javascript
 //BAD
 $div({id:1},wrapper).attr({className:"myClass"});
@@ -8,6 +8,17 @@ $div({id:1},wrapper).attr({className:"myClass"});
 //GOOD : use short name ("class") instead of longer name className
 //GOOD : set attributes in 1 statement instead of 2.
 $div({id:1,"class":"myClass"},wrapper);
+```
+
+### css()
+```Javascript
+//BAD
+$div({id:1},wrapper).css({color:"white",margin:"10px"});
+
+//GOOD : set up styles in your CSS file, unless you are drawing graph
+$div({id:1,"class":"myClass"},wrapper);
+---
+.myClass{color:white,margin:10px}
 ```
 
 ### UL-LI
