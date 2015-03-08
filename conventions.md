@@ -143,6 +143,46 @@ $my_radio({width:120},document.body);
 
 ```
 
+### Popup
+```Javascript
+//BAD :
+//Hard to maintenance, other devs need to find & remember them.
+//Works BAD with render functions like $div()...
+//You have to write show()/close(), control history yourself.
+//The "this" problem
+//Waste more memory
+var Popup=function(opts){
+    this.opts = opts;
+    this.id = opts.id;
+    this.dom = $div({id:"popup-"+opts.id}).css({width:"100vw",height:"100vh"});
+    this.show = function(){
+        var _this = this;
+        this.dom.bind('click',function(e){_this.close();});
+    }
+    this.close = function(){}
+}
+var popup = new Popup({id:1}); 
+popup.show(); //You need to let someone remember this var(popup). Or you can not close it.
+
+//GOOD
+var some_popup_view = {
+    name : "some_popup_view",
+    onLoad : function(params){
+        $this.id = params.id; //"this" works also
+        $this.loaded();
+    },
+    drawContent:function(w,l){}
+}
+
+$app.openView("some_popup_view?id=1",true); //open as popup.
+//OR
+$span({html:"Open Me", url:"some_popup_view?id=1"})
+----
+/*CSS*/
+.some_popup_view{width:100vw,height:100vh}
+
+```
+
 # Events
 
 ### send parameters.
