@@ -1,6 +1,6 @@
-#HTML/Render
+# 1.HTML/Render
 
-### attr()
+### 1.1 attr()
 ```Javascript
 //BAD
 $div({id:1},wrapper).attr({className:"my-class"});
@@ -10,7 +10,7 @@ $div({id:1},wrapper).attr({className:"my-class"});
 $div({id:1,"class":"my-class"},wrapper);
 ```
 
-### css()
+### 1.2 css()
 ```Javascript
 //BAD
 $div({id:1},wrapper).css({color:"white",margin:"10px"});
@@ -21,7 +21,7 @@ $div({id:1,"class":"my-class"},wrapper);
 .my-class{color:white,margin:10px}
 ```
 
-### UL-LI
+### 1.3 UL-LI
 ```Javascript
 $ul([
    $li(),    //GOOD
@@ -31,9 +31,9 @@ $ul([
 ```
 
 
-# Controller
+# 2.Controller
 
-### Initialize.
+### 2.1 Initialize.
 
 ```Javascript
 //BAD example
@@ -71,7 +71,7 @@ var my_view = {
 
 ```
 
-### Header & Footer
+### 2.2 Header & Footer
 ```Javascript
 //BAD
 var my_view = {
@@ -105,9 +105,9 @@ var my_view = {
 
 ```
 
-# CSS
+# 3.CSS
 
-### ClassName
+### 3.1 ClassName
 ```CSS
 .myClass{} //BAD
 .MyClass{} //BAD
@@ -116,7 +116,7 @@ var my_view = {
 .my-class{} //GOOD Convention
 ```
 
-### Image Path in CSS
+### 3.2 Image Path in CSS
 ```CSS
 /*BAD*/
 /*You don't know if images files is in the same server with css files*/
@@ -126,7 +126,7 @@ var my_view = {
 .my-class{background-image:url(/images/myimg.png);}
 ```
 
-### TagName VS ClassName
+### 3.3 TagName VS ClassName
 ```Javascript
 //BAD : TOO many classes to maintenance
 $div([
@@ -162,9 +162,9 @@ $ul([
 .my-class dd{}
 ```
 
-# UI Parts
+# 4.UI Parts
 
-### 自定义部品
+### 4.1 自定义部品
 ```Javascript
 //BAD Example
 var MyRadio = function(opts,target){
@@ -187,7 +187,7 @@ $my_radio({width:120},document.body);
 
 ```
 
-### Popup
+### 4.2 Popup
 ```Javascript
 //BAD :
 //Hard to maintenance, other devs need to find & remember them.
@@ -232,7 +232,7 @@ $span({html:"Open Me", url:"some_popup_view?id=1"})
 
 ```
 
-### View Transition (画面遷移)
+### 4.3 View Transition (画面遷移)
 ```Javascript
 //BAD 
 //Your have to control the history your self.
@@ -244,9 +244,9 @@ $div("TO SOME VIEW", wrapper).bind('click', some_view.show);
 $div({html:"TO SOME VIEW",url:"some_view?param1=value1"}, wrapper);
 ```
 
-# Events
+# 5.Events
 
-### send parameters.
+### 5.1 send parameters.
 ```Javascript
 
 ```
