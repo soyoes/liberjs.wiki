@@ -3,11 +3,11 @@
 ### attr()
 ```Javascript
 //BAD
-$div({id:1},wrapper).attr({className:"myClass"});
+$div({id:1},wrapper).attr({className:"my-class"});
 
 //GOOD : use short name ("class") instead of longer name className
 //GOOD : set attributes in 1 statement instead of 2.
-$div({id:1,"class":"myClass"},wrapper);
+$div({id:1,"class":"my-class"},wrapper);
 ```
 
 ### css()
@@ -16,16 +16,16 @@ $div({id:1,"class":"myClass"},wrapper);
 $div({id:1},wrapper).css({color:"white",margin:"10px"});
 
 //GOOD : set up styles in your CSS file, unless you are drawing graph
-$div({id:1,"class":"myClass"},wrapper);
+$div({id:1,"class":"my-class"},wrapper);
 ---
-.myClass{color:white,margin:10px}
+.my-class{color:white,margin:10px}
 ```
 
 ### UL-LI
 ```Javascript
 $ul([
    $li(),    //GOOD
-   $li({className:"myCls"},w),    //BAD, this LI will be insert twice.
+   $li({className:"my-class"},w),    //BAD, this LI will be insert twice.
    $input(), //BAD, ul takes li as child.
 ])
 ```
@@ -69,6 +69,42 @@ var my_view = {
     }
 };
 
+```
+
+# CSS
+
+```Javascript
+//BAD : TOO many classes to maintenance
+$div([
+    $div({"class":"sub-class1"}),
+    $div({"class":"sub-class2"}),
+    $div({"class":"sub-class3"}),
+    $div([
+        $div({"class":"bar-item-1"}),
+        $div({"class":"bar-item-2"}),
+        $div({"class":"bar-item-3"}),
+    ]).attr({"class":"bar-class"}),
+],wrapper).attr({"class":"my-class"});
+
+//GOOD : use more tagnames instead of DIV.classNames
+$ul([
+    $li(),
+    $li(),
+    $li(),
+    $li($dl([
+       $dd(),
+       $dd(),
+       $dd(),
+    )]),
+],wrapper).attr({'class':'my-class'})
+----
+/*CSS*/
+.my-class {}
+.my-class li{}
+.my-class li:last-child{}
+.my-class dl{}
+.my-class dd{}
+/* GOOD : other dev only needs to remenber the name of 'my-class' */
 ```
 
 # UI Parts
