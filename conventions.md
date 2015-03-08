@@ -123,7 +123,7 @@ var my_view = {
 There are 4 reserved keywords in each $controller instance.
 * layer : the outer tag of &lt;article&gt;
 * header : the outer tag of &lt;header&gt;
-* content : the outer tag of &lt;content&gt;
+* content : the outer tag of &lt;section&gt;
 * footer : the outer tag of &lt;footer&gt;
 ```Javascript
 //BAD
@@ -203,6 +203,23 @@ $ul([
 /*You only need to remember 1 class, that is "my-class"*/
 ```
 
+### 3.4 Controller's style
+
+```CSS
+/*GOOD example*/
+
+/*Global styles*/
+article{}
+header{}
+section{}
+footer{}
+
+/*Styles for each view*/
+.my_view {} /*&lt;article class="my_view"&gt; */
+.my_view header{}
+.my_view section{}
+.my_view footer{}
+```
 # 4.UI Parts
 
 ### 4.1 自定义部品
