@@ -222,6 +222,18 @@ $span({html:"Open Me", url:"some_popup_view?id=1"})
 
 ```
 
+### View Transition (画面遷移)
+```Javascript
+//BAD 
+//Your have to control the history your self.
+//.bind() changes the scope of "this"
+//you can't send parameters anyway.
+$div("TO SOME VIEW", wrapper).bind('click', some_view.show);
+
+//GOOD
+$div({html:"TO SOME VIEW",url:"some_view?param1=value1"}, wrapper);
+``
+
 # Events
 
 ### send parameters.
