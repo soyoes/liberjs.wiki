@@ -140,3 +140,10 @@ var $my_radio = function(opts,target){
 $my_radio({width:120},document.body);
 
 ```
+
+# Events
+
+### send parameters.
+```Javascript
+
+```
