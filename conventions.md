@@ -30,6 +30,15 @@ $ul([
 ])
 ```
 
+### 1.4 innerHTML
+```Javascript
+//BAD
+$div({html:"Hello world"});
+
+//GOOD : if there is only innerHTML to set. use string instead of object as parameter
+$div("Hello world");
+
+```
 
 # 2.Controller
 
