@@ -54,6 +54,14 @@ var bar = $div([
 .bar .inner{background-color:blue;}
 ```
 
+### 1.6 set custom data
+* Use prefix of "data-"
+```Javascript
+var bar = $div({"data-mykey":"myvalue"});//GOOD
+var bar = $div({"mykey":"myvalue"});//BAD
+```
+
+
 * GOOD example : fast rendering, and easy to handle mouse events.
 
 ```Javascript
