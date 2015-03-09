@@ -9,7 +9,7 @@ a TAG_NAME can be either HTML(5) tag or a SVG tag.
 *                    string means innerHTML
 *                    object means attribute list
 * @param target: where to append this element to.
-* @return : a DOMElement with extensions                       
+* @return : All render function returns a DOMElement with extensions                       
 */
 var list = $div({id:"myDiv"} , document.body);
 var svg_graph = $svg({},document.body);
@@ -69,6 +69,34 @@ var list = $ul(function(){
 } , document.body).attr('id','cities');
 ```
 
+## Get a certain tag during rendering
+### 1. use "var" property
+```Javascript
+$div([
+  $ul({"var":"my_ul"}),
+  $label(),
+]);
+
+var fruits = ["apple","banana","kiwi"];
+//if you want to append some LI to #my_ul
+var ul = __.my_ul; //NOTICE, there are 2 _, to get $ul({"var":"my_ul"}),
+for(var i=0,f;f=fruits[i],i++)
+  $li(f, ul); //send string as the 1st parameter will be treated as innerHTML of this element.
+
+```
+
+### 2. use var outside
+```Javascript
+var my_ul,my_label;
+$div([
+  my_ul = $ul(),
+  my_label = $label(),
+]);
+
+my_label.innerHTML = "abc";
+
+```
+
 ## Supported tags
 * Most of the HTML and SVG tags are supported, except for the following ones.
 
@@ -100,4 +128,3 @@ del->s, blockquote->q, ins->u
 var myEl = $div({id:"myDiv"});
 
 ```
-
