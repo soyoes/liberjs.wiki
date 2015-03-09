@@ -42,7 +42,8 @@ $div("Hello world");
 
 ### 1.5 Use simple TAGs instead of nested ones.
 
-*BAD example
+* BAD example
+
 ```Javascript
 var bar = $div([
              $div({class:"inner"}).css({width:"70px"})
@@ -53,7 +54,8 @@ var bar = $div([
 .bar .inner{background-color:blue;}
 ```
 
-*GOOD example : fast rendering, and easy to handle mouse events.
+* GOOD example : fast rendering, and easy to handle mouse events.
+
 ```Javascript
 var bar = $div({class:"bar"}).css({"border-right-width":"70px"});
 ```
