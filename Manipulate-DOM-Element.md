@@ -10,7 +10,7 @@
 | addClass | string:className | this | ```el.addClass("newClass")``` |  |
 | removeClass | string:className| this | ```el.removeClass("someClass")``` |  |
 | isSvg | - | bool | ```el.isSvg()``` | tell if its SVG tag  |
-| bind | string:event_name,<br>function:value | this | ```el.bind('click',function(e){})``` |  |
+| bind | string:event_name,<br>function:value,<br>other params | this | ```el.bind('click',function(e,a,b){console.log(a,b)},1,2)``` |  |
 |  | object:events | this | ```el.bind({click:func1, dblclick:func2})``` |  |
 | unbind |  |  | TODO |
 | hide | - | this | ```el.hide()``` |  |
