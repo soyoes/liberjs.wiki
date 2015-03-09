@@ -53,15 +53,6 @@ var bar = $div([
 .bar {background-color:black;width:100px;}
 .bar .inner{background-color:blue;}
 ```
-
-### 1.6 set custom data
-* Use prefix of "data-"
-```Javascript
-var bar = $div({"data-mykey":"myvalue"});//GOOD
-var bar = $div({"mykey":"myvalue"});//BAD
-```
-
-
 * GOOD example : fast rendering, and easy to handle mouse events.
 
 ```Javascript
@@ -72,6 +63,13 @@ var bar = $div({class:"bar"}).css({"border-right-width":"70px"});
 ```
 
 * Principle : use css to draw styles instead of using more tags.
+
+### 1.6 set custom data
+* Use prefix of "data-"
+```Javascript
+var bar = $div({"data-mykey":"myvalue"});//GOOD
+var bar = $div({"mykey":"myvalue"});//BAD
+```
 
 # 2.Controller
 
