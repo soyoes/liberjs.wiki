@@ -63,6 +63,8 @@ var bar = $div({class:"bar"}).css({"border-right-width":"70px"});
 .bar {box-sizing:border-box;width:100px;background-color:blue;border-style:solid;border-color:black;}
 ```
 
+* Principle : use css to draw styles instead of using more tags.
+
 # 2.Controller
 
 ### 2.1 Initialize.
