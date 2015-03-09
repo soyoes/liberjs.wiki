@@ -203,6 +203,7 @@ $ul([
 /*You only need to remember 1 class, that is "my-class"*/
 ```
 * e.g. Labels you can use
+
 | Name | Usage | Desc |
 |----|----|----|
 | &lt;aside&gt; | side menu |  |
