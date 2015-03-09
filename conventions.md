@@ -40,6 +40,27 @@ $div("Hello world");
 
 ```
 
+### 1.5 Use simple TAGs instead of nested ones.
+
+*BAD example
+```Javascript
+var bar = $div([
+             $div({class:"inner"}).css({width:"70px"})
+          ]).({class:"bar"});
+```
+```CSS
+.bar {background-color:black;width:100px;}
+.bar .inner{background-color:blue;}
+```
+
+*GOOD example : fast rendering, and easy to handle mouse events.
+```Javascript
+var bar = $div({class:"bar"}).css({"border-right-width":"70px"});
+```
+```CSS
+.bar {box-sizing:border-box;width:100px;background-color:blue;border-style:solid;border-color:black;}
+```
+
 # 2.Controller
 
 ### 2.1 Initialize.
