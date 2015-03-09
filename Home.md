@@ -34,4 +34,4 @@
 
 ## Coding Conventions
 * [Coding Conventions](https://github.com/soyoes/liberjs/wiki/conventions)
-
+* [CSS Tips](https://github.com/soyoes/liberjs/wiki/css-tips)
