@@ -2,7 +2,7 @@
 
 **1. $TAG_TAME(attributes, target);**
 
-* a TAG_NAME can be either HTML(5) tag or a SVG tag.
+a TAG_NAME can be either HTML(5) tag or a SVG tag.
 ```Javascript
 /** 
 * @param attributes: string or object
@@ -12,8 +12,9 @@
 * @return : a DOMElement with extensions                       
 */
 var list = $div({id:"myDiv"} , document.body);
+var svg_graph = $svg({},document.body);
 ```
-the result will be
+the first result will be
 ```HTML
 <body> 
   ...
