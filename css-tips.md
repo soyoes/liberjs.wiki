@@ -1,4 +1,8 @@
-### Vertical center
+### Vertical center (absolute)
 ```CSS
-top: 50%; transform: translateY(-50%);
+/*OK*/
+.vc {top: 50%; margin-top:-100px; height:200px;}
+
+/*BETTER*/
+.vc {top: 50%; transform: translateY(-50%);}
 ```
