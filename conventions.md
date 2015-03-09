@@ -202,6 +202,21 @@ $ul([
 .my-class dd{}/*bar-items*/
 /*You only need to remember 1 class, that is "my-class"*/
 ```
+* e.g. Labels you can use
+| Name | Usage | Desc |
+|----|----|----|
+| &lt;aside&gt; | side menu |  |
+| &lt;nav&gt; | tab menu of the whole view |  |
+| &lt;header&gt; | common header | use in drawHeader |
+| &lt;footer&gt; | common footer | use in drawFooter |
+| &lt;dl&gt;&lt;dt&gt;&lt;dd&gt; | small tabmenu | inside a form or subview e.g. |
+| &lt;form&gt; | can be use as outer frame of a form |  |
+| &lt;button&gt; | all kinds of button |  |
+| &lt;h1&gt;-&lt;h6&gt; | variable size of title/bold text |  |
+| &lt;p&gt;&lt;b&gt;&lt;s&gt;&lt;u&gt;&lt;i&gt;&lt;mark&gt;&lt;sub&gt;&lt;small&gt;&lt;sup&gt; | variable size of label text |  |
+| &lt;q&gt; | chat ballon |  |
+| &lt;time&gt; | time label |  |
+
 * Examples
 ![sample2](https://cloud.githubusercontent.com/assets/1071779/6548379/d615fefc-c639-11e4-9a56-ced87c61cd06.png)
 
@@ -403,4 +418,3 @@ var MyClass = function(){
 
 
 ```
-
