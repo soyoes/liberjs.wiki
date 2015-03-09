@@ -1,4 +1,4 @@
-# Syntax
+## Syntax
 
 **1. $TAG_TAME(attributes, target);**
 
@@ -71,7 +71,7 @@ var list = $ul(function(){
 
 ## Get a certain tag during rendering
 
-1. use "var" property
+1. use "var" attribute
 
 ```Javascript
 $div([
