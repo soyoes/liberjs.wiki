@@ -71,7 +71,7 @@ var list = $ul(function(){
 
 ## Get a certain tag during rendering
 
-**1. use "var" property
+** 1. use "var" property
 
 ```Javascript
 $div([
@@ -87,7 +87,7 @@ for(var i=0,f;f=fruits[i],i++)
 
 ```
 
-**2. use var outside
+** 2. use var outside
 
 ```Javascript
 var my_ul,my_label;
