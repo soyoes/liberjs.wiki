@@ -8,6 +8,32 @@ var $conf={
     ...
 }
 
+/**
+* custom radio box. 
+* this function has to obey the rules of function(options, attrs, target)
+*   @param options : an array of data.
+*            [{label:"label1", value:"value1"},{label:"label2", value:"value2"}, ]
+*   @param attrs : form item properties.
+*            name:xxxx, //required name of form item
+*   @param target : where to insert this dom element.
+*/
+var $custom_radio = function(opts, attrs, target){
+	return $sel(opts, $.extend({
+		drawOption:function(el, i){
+			var o = opts[i];
+			el.innerHTML = "";
+			$input({type:"checkbox",name:attrs.name},el);
+			$div([
+				$span({class:"off",html:o.label}),
+				$span({class:"on",html:o.label}),
+			],el).attr({class:"button"});
+  			$div({class:"knob"},el);
+
+		}
+	},attrs),target);
+};
+
+
 var form_view = {
 
 	name : "form_view",
