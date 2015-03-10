@@ -71,17 +71,17 @@ var form_view = {
 	},
 
 	/**
-	* delegate method after form submited
+	* delegate method after form submited, optional
 	*/
 	onFormSubmited : function(res,err){
 
         },
 
-	/**
-	* delegate method while formview has error
-	*/
-        onFormError : function(err){
+    /**
+    * delegate method while formview has error, optional
+    */
+    onFormError : function(err){
 
-        }
+    }
 }
 ```
