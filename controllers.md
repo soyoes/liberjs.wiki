@@ -15,6 +15,7 @@ var my_view = {
 
 ### Properties
   * name
+  * extend : extend from some view
   * noHeader
   * noFooter
   * reusable
