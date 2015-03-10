@@ -1,3 +1,8 @@
+### About
+  * $form_view is just a super view of your xxx_view.
+  * $form_view provides features to submit/validate/auto drawing a form.
+  * $form_view supports variable customise as your wish
+
 ### Delegate Properties
   * formURL : server url of string
   * formMethod	: get|post|put|delete
