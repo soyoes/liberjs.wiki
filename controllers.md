@@ -40,7 +40,7 @@ var my_view = {
   * drawContent
   * drawFooter
 
-### Extends
+### Inherent (継承)
 ```Javascript
 var parent_view = {
   name : "parent_view",
