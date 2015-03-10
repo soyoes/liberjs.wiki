@@ -131,3 +131,66 @@ var form_view = {
     }
 }
 ```
+
+### CSS
+
+#### Common styles.
+
+```CSS
+
+/*The outer frame of the form*/
+form {}
+form *{position:relative;}
+
+/*The inner frame of the form*/
+form ul{width:600px;margin:auto;position:relative;display:table;}
+
+/*Rows of the form*/
+form li{width:100%;height:44px;line-height:44px;display:table-row;position:relative;}
+form li>*{display:table-cell;height:100%;line-height:44px;position:relative;}
+
+/*Label box*/
+form h4{margin:0;clear:none;width:120px;text-align:right;padding:0;padding-right:20px;background-color:transparent;vertical-align:top;}
+/*Label box with required mark*/
+form .required h4:before{content:"*",color:red;}
+
+/*Value box*/
+form li > div{width:340px;} 
+
+/*Input tags*/
+form input[type="text"],form input[type="password"]{height:36px;outline:none;line-height:36px;width:300px;background-color:#EEF1F3;margin:0;border:0;padding-left:10px;}
+
+/*select tags*/
+form select{height:36px;outline:none;}
+
+/*textarea tags*/
+form textarea{outline:none;background-color:#EEF1F3;width:300px;min-height:80px;margin-top:10px;}
+
+/*Error messages : we use <i> to show messages*/
+form i{color:red;width:100px;line-height:20px;text-align:left;}
+
+/*Error message rows, if there is error in a row, the row(<li>) becomes to li.error */
+form .error {}
+form .error input[type="text"],
+form .error input[type="password"],
+form .error textarea{border:1px solid red;}
+form .error select{}
+form .error[type="checkbox"] div,
+form .error[type="radio"] div{outline:1px dashed red;}
+```
+
+#### Custom tags / form items.
+```CSS
+form li[type="custom_radio"] label {width:120px;height:36px;position:relative;display:inline-block;padding:0 !important;overflow:hidden;
+		margin-left:10px;margin-right:10px;border-radius:18px;border:1px solid #CCC;}
+form li[type="custom_radio"] label input{display:block;position:absolute;z-index:0;opacity:0;margin:0;}
+form li[type="custom_radio"] label .button{position:absolute;width:240px;height:100%;z-index:1;margin:0;padding:0;}
+form li[type="custom_radio"] label span{line-height:36px;height:36px;margin:0;padding:0;width:50%;display:block;float:left;background-color:gray;text-align:right;padding-right:20px;box-sizing:border-box;}
+form li[type="custom_radio"] label span.on{width:50%;display:inline-block;background-color:green;text-align:left;padding-left:20px;color:white;}
+form li[type="custom_radio"] label .knob{position:absolute;width:20px;height:20px;background-color:white;border-radius:10px;
+		z-index:2;top:8px;left:8px;}	
+form li[type="custom_radio"] input:checked + .button { transform: translateX(-120px); -webkit-transform: translateX(-120px); }
+
+form li[type="custom_radio"] input:checked + .button + .knob{transform: translateX(84px); -webkit-transform: translateX(86px);}
+
+```
