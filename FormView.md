@@ -1,4 +1,19 @@
+### Delegate Properties
+  * formURL : server url of string
+  * formMethod	: get|post|put|delete
+  * formData 	: userdata of this form, values to fill in the form
+  * formItems   : @see example. structure of the form
 
+### Method
+  * drawForm(target)
+  * submitForm()
+  * resetForm()
+
+### Delegate methods
+  * onFormError(err)
+  * onFormSubmitted(res, err) 
+
+### Example
 
 ```Javascript
 //in your $conf
@@ -92,8 +107,8 @@ var form_view = {
 	},
 
 	drawFooter : function(f){
-		$button("save", f).bind("click", $this.formSubmit);
-		$button("clear", f).bind("click", $this.formReset);
+		$button("save", f).bind("click", $this.submitForm);
+		$button("clear", f).bind("click", $this.resetForm);
 	},
 
 	/**
