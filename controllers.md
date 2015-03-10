@@ -40,3 +40,23 @@ var my_view = {
   * drawContent
   * drawFooter
 
+### Extends
+```Javascript
+var parent_view = {
+  name : "parent_view",
+  title : "parent title",
+  parentMethod:function(){
+    console.log("parent");
+  }
+};
+
+var child_view = {
+  name : "child_view",
+  extend : "parent_view", //specify the parent view 's name.
+  drawContent:function(){
+    $this.title = "child title";   //get|set parent property with $this
+    $this.parentMethod($this.title); //call parent methods with $this
+  }
+};
+
+```
