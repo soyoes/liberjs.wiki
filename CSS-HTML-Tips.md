@@ -7,7 +7,7 @@
 .vc {top: 50%; transform: translateY(-50%);}
 ```
 
-### Checkbox
+### Switch button
 ```HTML
 <label class="icheckbox">
   <div class="container">
