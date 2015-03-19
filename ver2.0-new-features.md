@@ -52,7 +52,7 @@ LiberJS 2.0 ideas
 * All delegate methods support [this] now [#34](../issues/34)
 
 ### $http
-* .ajax() supports object arguments now like jQuery [#42](../issues/42)
+* [.ajax()](./HTTP) supports object arguments now like jQuery [#42](../issues/42)
 
 ### FromView 
 * a new formView 
