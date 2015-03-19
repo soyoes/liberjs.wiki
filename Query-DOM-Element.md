@@ -1,6 +1,6 @@
 # Syntax
 
-* The syntax is almost same with jQuery or document.querySelector.
+### The syntax is almost same with jQuery or document.querySelector.
 
 ```Javascript
 /**
@@ -11,17 +11,17 @@
 var res = $(QUERY, eachFunction, allLayers);
 ```
 
-* Query by className
+### Query by className
 ```Javascript
 var els = $(".myClass");
 ```
 
-* Query by TagName 
+### Query by TagName 
 ```Javascript
 var els = $("div");
 ```
 
-* Query and exec forEach
+### Query and exec forEach
 ```Javascript
 var els = $(".myClass",function(el, i){
    //el : forEach element.
@@ -30,7 +30,7 @@ var els = $(".myClass",function(el, i){
 });
 ```
 
-* Query with XPath
+### Query with XPath
 ```Javascript
 var els = $(".outerFrame .myListClass > li",function(li, i){
    //el : forEach element.
@@ -39,14 +39,14 @@ var els = $(".outerFrame .myListClass > li",function(li, i){
 });
 ```
 
-* Use .find()
+### <a name="find"></a> Use .find()
 ```Javascript
 var uls = $(".outerFrame ul.myListClass");
 var lis = uls.find("li");
 //find all rows under ul.myListClass
 ```
 
-* Use .find1st()
+### <a name="find1"></a> Use .find1st()
 ```Javascript
 var uls = $(".outerFrame ul.myListClass");
 var lis = uls.find1st("li");
