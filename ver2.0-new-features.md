@@ -41,7 +41,7 @@ LiberJS 2.0 ideas
 * .stop() is added. 
 * .bringViewToFront() is added. 
 * .hideOthers() is added. 
-* new view transition logic with history support
+* new [view transition logic](./viewtrans) with history support
 
 ### $controller
 * .extend() is added [#45](../issues/45)
