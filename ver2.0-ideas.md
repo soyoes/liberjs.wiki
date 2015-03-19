@@ -4,17 +4,28 @@ LiberJS 2.0 ideas
 # New features
 
 ### Element
-* Element.bind supports [this] now.
-* Element.bind supports arguments now. [#43](../issues/43)
+* .bind() supports [this] now. [#4](../issues/4)
+* .bind() supports arguments now. [#43](../issues/43)
+* .unbind() works now. [#5](../issues/5)
+* .show(), .hide() support time parameter now. [#2](../issues/2)
+* .hover() is refined. [#7](../issues/7)
+* .hasClass() is added. [#15](../issues/15)
 
 ### $controller
 * $controller.extend [#45](../issues/45)
+
+### $http
+* $http.ajax supports object arguments now like jQuery [#42](../issues/42)
+
 
 ### FromView 
 * a new formView 
 
 
-
+# Changes 
+* remove $history, merged with $app.views [#22](../issues/22)
+* remove $html, merged with String.prototype [#19](../issues/19)
+* remove $ui.layout.xxx, overlay is the only layout now [#18](../issues/18)
 
 # $conf
 	-redirect_ie9 	    // use $app.onUnsupported delegate method instead :+1 
