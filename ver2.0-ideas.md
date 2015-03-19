@@ -11,9 +11,20 @@ LiberJS 2.0 ideas
 * .hover() is refined. [#7](../issues/7)
 * .hasClass() is added. [#15](../issues/15)
 * .find() is added. [#36](../issues/36)
+* .find1st() is added. 
+* .show() is added. 
+* .hide() is added. 
+* .rect() is added. 
+
+
+### $app
 
 ### $controller
 * $controller.extend [#45](../issues/45)
+* All delegate methods support [this] now [#34](../issues/34)
+* .reload() is added [#39](../issues/39)
+* .onActive() .onInactive delegate methods are added [#38](../issues/38)
+* .reusable property works now [#37](../issues/37)
 
 ### $http
 * $http.ajax supports object arguments now like jQuery [#42](../issues/42)
@@ -24,9 +35,11 @@ LiberJS 2.0 ideas
 
 
 # Changes 
+* remove IE8~IE9 support
 * remove $history, merged with $app.views [#22](../issues/22)
 * remove $html, merged with String.prototype [#19](../issues/19)
 * remove $ui.layout.xxx, overlay is the only layout now [#18](../issues/18)
+* merge $ui.xxx to Element.prototype
 
 # $conf
 	-redirect_ie9 	    // use $app.onUnsupported delegate method instead :+1 
