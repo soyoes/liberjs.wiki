@@ -55,7 +55,7 @@ LiberJS 2.0 ideas
 * [.ajax()](./HTTP) supports object arguments now like jQuery [#42](../issues/42)
 
 ### FromView 
-* a new formView 
+* a new [FormView](./FormView)
 
 # Changes 
 * remove IE8~IE9 support
