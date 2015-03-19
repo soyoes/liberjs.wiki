@@ -39,6 +39,16 @@ var els = $(".outerFrame .myListClass > li",function(li, i){
 });
 ```
 
+* Use .find()
+```Javascript
+var uls = $(".outerFrame ul.myListClass");
+var lis = uls.find("li");
+//find all rows under ul.myListClass
+```
 
-
-
+* Use .find1st()
+```Javascript
+var uls = $(".outerFrame ul.myListClass");
+var lis = uls.find1st("li");
+//find the first row
+```
