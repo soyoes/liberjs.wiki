@@ -10,6 +10,7 @@ LiberJS 2.0 ideas
 * .show(), .hide() support time parameter now. [#2](../issues/2)
 * .hover() is refined. [#7](../issues/7)
 * .hasClass() is added. [#15](../issues/15)
+* .find() is added. [#36](../issues/36)
 
 ### $controller
 * $controller.extend [#45](../issues/45)
