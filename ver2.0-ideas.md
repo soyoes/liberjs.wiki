@@ -14,6 +14,7 @@ LiberJS 2.0 ideas
 * .find1st() is added. 
 * .show() is added. 
 * .hide() is added. 
+* .toggle() is added. 
 * .rect() is added. 
 
 
