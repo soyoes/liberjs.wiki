@@ -4,6 +4,7 @@ LiberJS 2.0 ideas
 # New features
 
 ### Element
+* SVG support.
 * .bind() supports [this] now. [#4](../issues/4)
 * .bind() supports arguments now. [#43](../issues/43)
 * .unbind() works now. [#5](../issues/5)
@@ -16,24 +17,44 @@ LiberJS 2.0 ideas
 * .hide() is added. 
 * .toggle() is added. 
 * .rect() is added. 
+* .fire() is added. 
 
+### $
+* $.isObject() is added
+* $.isString() is added
+* $.keygen() is added
+* $.uuid() is added
+* $.fire() is added, $ui.fire is removed
+* $.rect() is added, $ui.rect is removed
+* $.inRect() is added, $ui.inRect is removed
+* $.cursor() is added, $ui.cursor is removed
+* $.show() is added, $ui.show is removed
+* $.hide() is added, $ui.hide is removed
+* $.fire() is added, $ui.fire is removed
+* $.screenHeight() is added, $ui.screenHeight is removed
+* $.screenWidth() is added, $ui.screenWidth is removed
+* $.documentHeight() is added, $ui.documentHeight is removed
+* $.uploadWindow() is added, $ui.uploadWindow is removed
 
 ### $app
+* .openView() is added. .loadView() is removed
+* .stop() is added. 
+* .bringViewToFront() is added. 
+* .hideOthers() is added. 
 
 ### $controller
 * .extend() is added [#45](../issues/45)
 * .reload() is added [#39](../issues/39)
 * .onActive() .onInactive delegate methods are added [#38](../issues/38)
 * .reusable property works now [#37](../issues/37)
+* .bringToFront() is added
 * All delegate methods support [this] now [#34](../issues/34)
 
 ### $http
 * .ajax() supports object arguments now like jQuery [#42](../issues/42)
 
-
 ### FromView 
 * a new formView 
-
 
 # Changes 
 * remove IE8~IE9 support
@@ -41,8 +62,11 @@ LiberJS 2.0 ideas
 * remove $html, merged with String.prototype [#19](../issues/19)
 * remove $ui.layout.xxx, overlay is the only layout now [#18](../issues/18)
 * merge $ui.xxx to Element.prototype
+* refine $conf
 
-# $conf
+# Change logs
+
+### $conf
 	-redirect_ie9 	    // use $app.onUnsupported delegate method instead :+1 
 	query_all_layer     // TODO, find better way, 
             @+==> Element.prototype.find 
@@ -60,7 +84,7 @@ LiberJS 2.0 ideas
 	-layer_tag  //use article->header+section+footer
 	http_host 				//server url for $http module.
 
-# extentions
+### extentions
 
 	String.prototype.ucfirst //=php ucfirst
 	String.prototype.toHex   //str to hex string
@@ -88,7 +112,7 @@ LiberJS 2.0 ideas
 	NodeList.prototype.addClass
 	NodeList.prototype.removeClass
 
-# modules
+### modules
 
 	db				//WebSQL & localStorage
 	dataset				//JS data array toolkit, to search, sort ...
@@ -112,7 +136,7 @@ LiberJS 2.0 ideas
 	-ui.slider
 
 
-# $
+### $
 	
 	[Var]
 	
@@ -165,7 +189,7 @@ LiberJS 2.0 ideas
 	-?$.keyCode 			//get keycode, use e.keyCode||e.which instead?
 	$.fire 			     
 
-# -?$ui : merge with $?
+### -?$ui : merge with $?
 	-?hide		//move to Element.prototype?
 	-?show 		//move to Element.prototype?
 	-?toggle 	//move to Element.prototype? OR remove
@@ -194,7 +218,7 @@ LiberJS 2.0 ideas
 	-popupClose
 	uploadWindow
 
-# Element
+### Element
 
 	+isSvg 			//check if this tag is SVG tag
 	addClass
@@ -218,7 +242,7 @@ LiberJS 2.0 ideas
 	+before //insertBefore
 	+after //insertAfter
 
-# Render
+### Render
 
 	-$select
 	-$slider
@@ -230,7 +254,7 @@ LiberJS 2.0 ideas
           @ => $styles
 	-?? do we need <datalist> ? not work in safari
 
-# $app
+### $app
 
 	[properties]
 
@@ -285,7 +309,7 @@ LiberJS 2.0 ideas
 	-progressBar    //change to onLoadProgress
 	+onLoadProgress //optional, if there is preload contents, and your want to show progress, then implement this method
 
-# $controller
+### $controller
 	
 	[attrs]
 	layer // the <article> tag
@@ -318,10 +342,10 @@ LiberJS 2.0 ideas
 	+onActive //work with view.reusable
 	+onInactive //work with view.reusable
 	
-# -?$history  //merge with $app.views? to handle back button of browser.
+### -?$history  //merge with $app.views? to handle back button of browser.
 
 	*views  
 	push
 	init
 
-# $browser
+### $browser
