@@ -21,11 +21,11 @@ LiberJS 2.0 ideas
 ### $app
 
 ### $controller
-* $controller.extend [#45](../issues/45)
-* All delegate methods support [this] now [#34](../issues/34)
+* .extend() is added [#45](../issues/45)
 * .reload() is added [#39](../issues/39)
 * .onActive() .onInactive delegate methods are added [#38](../issues/38)
 * .reusable property works now [#37](../issues/37)
+* All delegate methods support [this] now [#34](../issues/34)
 
 ### $http
 * $http.ajax supports object arguments now like jQuery [#42](../issues/42)
