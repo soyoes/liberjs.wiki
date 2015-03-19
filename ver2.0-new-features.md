@@ -11,8 +11,8 @@ LiberJS 2.0 ideas
 * .show(), .hide() support time parameter now. [#2](../issues/2)
 * .hover() is refined. [#7](../issues/7)
 * .hasClass() is added. [#15](../issues/15)
-* .find() is added. [#36](../issues/36) (example)[./Query-DOM-Element#-use-find]
-* .find1st() is added. (example)[./Query-DOM-Element#-use-find1]
+* .find() is added. [#36](../issues/36) [example](./Query-DOM-Element#-use-find)
+* .find1st() is added. [example](./Query-DOM-Element#-use-find1)
 * .show() is added. 
 * .hide() is added. 
 * .toggle() is added. 
