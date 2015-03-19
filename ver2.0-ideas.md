@@ -1,6 +1,21 @@
 
 LiberJS 2.0 ideas
 
+# New features
+
+### Element
+* Element.bind supports [this] now.
+* Element.bind supports arguments now. [#43](../issues/43)
+
+### $controller
+* $controller.extend [#45](../issues/45)
+
+### FromView 
+* a new formView 
+
+
+
+
 # $conf
 	-redirect_ie9 	    // use $app.onUnsupported delegate method instead :+1 
 	query_all_layer     // TODO, find better way, 
