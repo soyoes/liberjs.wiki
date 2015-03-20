@@ -8,6 +8,9 @@
 ----
 
 ## 1 Minute Guide
+
+#### Using Render Only
+
 After the [Installation Guide](#installation-guide).
 
 1) In your HTML. 
@@ -43,7 +46,9 @@ After the [Installation Guide](#installation-guide).
 
 2) Check the result on your browser
 
-## 5 Minutes Guide
+## 3 Minutes Guide
+
+#### Using App & ViewController
 
 1) In your HTML. 
 
@@ -63,6 +68,7 @@ After the [Installation Guide](#installation-guide).
 <body>
   <script>
     window.onload = $app.start;
+    //this will load $conf.default_view as the first controller
   </script>
 </body>
 </html>
@@ -71,25 +77,38 @@ After the [Installation Guide](#installation-guide).
 
 2) In your views.js
 
-```javascript
+```Javascript
+
+//declaration of my_view ($conf.default_view)
 
 var my_view = {
-    name : "my_view",
-    drawContent : function(wrapper, layer){ //implement the delegate method
+
+    //has to have a same name of this view object.
+    name : "my_view", 
+
+    //implement the delegate method to draw the view
+    drawContent : function(wrapper, layer){ 
         $table([
-            TR([
-                TH("ColHeader1"),
-                TH("ColHeader2"),
-                TH("ColHeader3")
+            $tr([
+                $th("ColHeader1"),
+                $th("ColHeader2"),
+                $th("ColHeader3")
             ]),
-            TR([
-                TD("ColValue1"),
-                TD("ColValue2"),
-                TD("ColValue3")
-            ]),
+            $tr([
+                $td("ColValue1"),
+                $td("ColValue2"),
+                $td("ColValue3")
+            ]).attr({url:"detailed_view"}),
+            $tr([
+              $td("Footer of the table")
+                .attr({colspan:3})
+                .css({textAlign:'center'})
+              //LiberJS supports most of the Element manipulate methods like jQuery
+            ])
         ], wrapper);
     }
 };
+
 ```
 
 3) Check the result on your browser
