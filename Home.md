@@ -5,6 +5,7 @@
 
 ## Getting Start
 * [Configurations](https://github.com/soyoes/liberjs/wiki/Configurations)
+* [3 minutes Guide](https://github.com/soyoes/liberjs/wiki/Quick-Guide)
 
 ## DOM Element
 * [Create DOM Element](https://github.com/soyoes/liberjs/wiki/Create-DOM-Element)
