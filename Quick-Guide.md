@@ -7,10 +7,45 @@
 
 ----
 
-## 3 Minutes Guide
+## 1 Minute Guide
 After the [Installation Guide](#installation-guide).
 
-1) In your HTML.
+1) In your HTML. 
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta>
+  <script src="YOUR_JS_PATH/liber.js"></script>  
+</head>
+<body>
+  <script>
+    window.onload = function(){
+      TABLE([
+        TR([
+          TH("ColHeader1"),
+          TH("ColHeader2"),
+          TH("ColHeader3")
+        ]),
+        TR([
+          TD("ColValue1"),
+          TD("ColValue2"),
+          TD("ColValue3")
+        ]),
+      ], document.body);
+    }
+  </script>
+</body>
+</html>
+
+```
+
+2) Check the result on your browser
+
+## 5 Minutes Guide
+
+1) In your HTML. 
 
 ```html
 <!DOCTYPE html>
@@ -41,7 +76,7 @@ After the [Installation Guide](#installation-guide).
 var my_view = {
     name : "my_view",
     drawContent : function(wrapper, layer){ //implement the delegate method
-        TABLE([
+        $table([
             TR([
                 TH("ColHeader1"),
                 TH("ColHeader2"),
@@ -55,7 +90,6 @@ var my_view = {
         ], wrapper);
     }
 };
-
 ```
 
 3) Check the result on your browser
