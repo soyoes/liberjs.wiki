@@ -182,7 +182,6 @@ LiberJS 2.0 ideas
 ### $app
 ```diff
 [properties]
-
 -- *lastView 	//remove this?
 -- *layout 			//use overlay only
 -- *userId 			//@TODO naming rules
@@ -195,13 +194,11 @@ LiberJS 2.0 ideas
 ++ *__eventDefaultOptions // move __eventDefaultOptions here, default event options, move to $.fire or $?
 
 [methods]
-
 ++ stop          //stop load process and remove all views
 -- loadView 	//change to openView
 ++ openView		//
 
 [delegates]
-
 ++ onError  	//optional, to handle common errors for this $app, such as unsupported, view_not_exists
         @handle, viewNotExists, HTTPerror, onUnsupported...
             *invalid_child_error : failed to insert child using $e
@@ -234,8 +231,9 @@ LiberJS 2.0 ideas
 ++ onClose
 ++ onActive //work with view.reusable
 ++ onInactive //work with view.reusable
-	
-### $history  //merge with $app.views? to handle back button of browser.
 ```
+
+### $history  //merge with $app.views? to handle back button of browser.
+```diff
 -- $history
 ```
