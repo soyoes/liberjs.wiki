@@ -114,28 +114,28 @@ LiberJS 2.0 ideas
 	NodeList.prototype.removeClass
 
 ### modules
-
+```diff
 	db				//WebSQL & localStorage
 	dataset				//JS data array toolkit, to search, sort ...
 	net 				//common WebSocket client
 	oauth  				//common OAuth client
 	ui.calendar 			//PC calendar
-	+ui.mobile.calendar 		//Mobile calendar
-	+ui.form 			//PC FormView for render/validate/submit ...
-	+ui.mobile.form 		//Mobile FormView for render/validate/submit ...
+	++ui.mobile.calendar 		//Mobile calendar
+	++ ui.form 			//PC FormView for render/validate/submit ...
+	++ ui.mobile.form 		//Mobile FormView for render/validate/submit ...
             @+ Need example & document.
-	-date
-	-ie8
-	-layout.grids
-	-layout.overlay
-	-layout.override
-	-layout.tiles
-	-mapkies
-	-?safari 					
-	-ui.ext
-	-ui.forms
-	-ui.slider
-
+	-- date
+	-- ie8
+	-- layout.grids
+	-- layout.overlay
+	-- layout.override
+	-- layout.tiles
+	-- mapkies
+	-- ?safari 					
+	-- ui.ext
+	-- ui.forms
+	-- ui.slider
+```
 
 ### $
 	
