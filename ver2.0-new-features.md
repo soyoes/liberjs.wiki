@@ -68,285 +68,174 @@ LiberJS 2.0 ideas
 # Change logs
 
 ### $conf
-	-redirect_ie9 	    // use $app.onUnsupported delegate method instead :+1 
-	query_all_layer     // TODO, find better way, 
-            @+==> Element.prototype.find 
-	preload_image_path  // a relative path of big images/fonts/css to load before rendering
-	preload_images			// an array of images/fonts/css names
-	liber_path				//extenions js files path
-	-log_url
-	+log_path					//server url/relative path to log current actions
-	-layout 					//overlay only
-	modules						//extention names to load
-	
-	-layout_options
-	default_view			//1st view
-	image_path 				//common image relative path, be used in $img/.css("background",)
-	-layer_tag  //use article->header+section+footer
-	http_host 				//server url for $http module.
+-- redirect_ie9 	    // use $app.onUnsupported delegate method instead :+1 
+-- query_all_layer     // Element.prototype.find 
+-- log_url
+++ log_path					//server url/relative path to log current actions
+-- layout 					//overlay only
+-- layout_options
+-- layer_tag  //use article->header+section+footer
 
 ### extentions
-
-	String.prototype.ucfirst //=php ucfirst
-	String.prototype.toHex   //str to hex string
-	String.prototype.getByte //return how many bytes in this str.
-	String.prototype.trim    //trim 
-	String.prototype.CJKLength 
-	String.prototype.splice  //insert str into str
-	String.prototype.startsWith 
-	String.prototype.endsWith
-	+?String.prototype.unserialize //$.unserialize, url str to obj
-        @+String.prototype.format
-        @+String.prototype.sprintf
-        @+String.prototype.escape
-        @+String.prototype.unescape
-        https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/startsWith
-
-	NodeList.prototype.each  
-	NodeList.prototype.callfunc //private
-	NodeList.prototype.attr
-	NodeList.prototype.css
-	NodeList.prototype.bind
-	NodeList.prototype.unbind //TODO
-	NodeList.prototype.hide
-	NodeList.prototype.show
-	NodeList.prototype.addClass
-	NodeList.prototype.removeClass
+```diff
+++ String.prototype.unserialize //$.unserialize, url str to obj
+++ String.prototype.format
+++ String.prototype.sprintf
+++ String.prototype.escape
+++ String.prototype.unescape
+   https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/startsWith
+```
 
 ### modules
 ```diff
-	db				//WebSQL & localStorage
-	dataset				//JS data array toolkit, to search, sort ...
-	net 				//common WebSocket client
-	oauth  				//common OAuth client
-	ui.calendar 			//PC calendar
-	++ui.mobile.calendar 		//Mobile calendar
-	++ ui.form 			//PC FormView for render/validate/submit ...
-	++ ui.mobile.form 		//Mobile FormView for render/validate/submit ...
-            @+ Need example & document.
-	-- date
-	-- ie8
-	-- layout.grids
-	-- layout.overlay
-	-- layout.override
-	-- layout.tiles
-	-- mapkies
-	-- ?safari 					
-	-- ui.ext
-	-- ui.forms
-	-- ui.slider
+++ ui.mobile.calendar 		//Mobile calendar
+++ ui.form 			//PC FormView for render/validate/submit ...
+++ ui.mobile.form 		//Mobile FormView for render/validate/submit ...
+        @+ Need example & document.
+-- date
+-- ie8
+-- layout.grids
+-- layout.overlay
+-- layout.override
+-- layout.tiles
+-- mapkies
+-- ?safari 					
+-- ui.ext
+-- ui.forms
+-- ui.slider
 ```
 
 ### $
 	
-	[Var]
-	
-	$.isArray	
-	$.isFunc
-	$.isBool
-	$.isElement
-	$.isNumber
-	-$.empty  			//-> isEmpty
-	+$.isEmpty
-        @+$.isString
-        @+$.isObject
+```diff
+[Var]
 
-	[Object]
+-- $.empty  
+++ $.isEmpty
+++ $.isString
+++ $.isObject
 
-	$.keys					//=php array_keys
-	$.values				//=php array_keys
-	$.serialize 		//obj/hash -> url str 
-	$.clone 				//copy an object
-        @=> JSON.stringify -> JSON.parse
-	$.extend 				//override instance from another
-	
-	[Array]
-	
-	$.unique
-	$.trim	
-	$.range		//get min, max value
-	-$.sort     //use official one
+[Array]
+-- $.sort     //use official one
 
-	[String]
-	
-	$.unserialize 	//str -> obj => str.prototype
+[Tools]
+-- $.serializeForm //move to form view
+-- $.archivePath
 
-	[System]
+[Event]
+-- $.keyCode 			//get keycode, use e.keyCode||e.which instead?
 
-	$.getArguments 	//js file arguments, e.g. <script src="liber.js?v=1234"/>, args={v:1234}
-	$.getCookie	//
-	$.preload 	//load js modules, images, css, fonts specified in $conf.
-	$.include 	//include another js file manually
+```
 
-	[Tools]
-	$.log 					//log action to server 
-	$.rand 					//=php rand
-	$.keygen 				//generate a password or random key string
-	$.uuid  				//generate uuid (for smartphone)
-	-$.serializeForm //move to form view
-	-$.archivePath
+### $ui : merge with $?
+```diff
+-- $ui.*
+-- $ui.hide		//move to Element.prototype?
+-- $ui.show 		//move to Element.prototype?
+-- $ui.toggle 	//move to Element.prototype? OR remove
+-- $ui.height        //move to Element.prototype?
+-- $ui.width 	//move to Element.prototype?
+-- $ui.remove        //move to Element.prototype?
+-- $ui.insertBefore  //move to Element.prototype?
+-- $ui.insertAfter   //move to Element.prototype?
+-- $ui.unselectable  //move to Element.prototype?
 
-	[Event]
-	-?$.keyCode 			//get keycode, use e.keyCode||e.which instead?
-	$.fire 			     
+-- $ui.documentHeight //move to $.documentHeight
+-- $ui.screenWidth	 //move to $.screenWidth
+-- $ui.screenHeight  //move to $.screenHeight
+-- $ui.rect 		//move to Element.prototype & $.rect
+-- $ui.inRect 		//check if point in rect, move to $.inRect
+-- $ui.cursor 		//get mouse position, move to $.cursor
 
-### -?$ui : merge with $?
-	-?hide		//move to Element.prototype?
-	-?show 		//move to Element.prototype?
-	-?toggle 	//move to Element.prototype? OR remove
-	-?height        //move to Element.prototype?
-	-?width 	//move to Element.prototype?
-	-?remove        //move to Element.prototype?
-	-?insertBefore  //move to Element.prototype?
-	-?insertAfter   //move to Element.prototype?
-	-?unselectable  //move to Element.prototype?
-
-	documentHeight
-	screenWidth
-	screenHeight 
-	-?rect 			//move to Element.prototype?
-	inRect 			//check if point in rect
-	cursor 			//get mouse position
-        @+pageOffset
-        @+$.scroll_to_visible
-
-	-title 			//set document title
-	addLayer		//add a layer(<article>) for xxx_view
-	removeLayer //remove a layer(<article>)
-	showLastLayer //show the lastLayer, exec by sys.
-	bringLayerToFront //bring a view's layer to front.
-	-popup
-	-popupClose
-	uploadWindow
+-- title 			//set document title
+-- addLayer		//add a layer(<article>) for xxx_view
+-- removeLayer 	//remove a layer(<article>)
+-- showLastLayer //show the lastLayer, exec by sys.
+-- bringLayerToFront //bring a view's layer to front.
+-- popup
+-- popupClose
+-- uploadWindow //move to $.uploadWindow
+```
 
 ### Element
 
-	+isSvg 			//check if this tag is SVG tag
-	addClass
-	removeClass
-        @+hasClass: function (cls) { return (' ' + this.className + ' ').indexOf(' ' + cls + ' ') > -1; },
-	css
-	attr
-	bind: 
-	unbind 		//TODO:
-	-clone   	//get a clone of this Element, or append a clone to somewhere
-	height
-	width
-	hide
-	show
-        rect 
-	-unselectable //disable mouse selection, use .selectable instead
-        +selectable(value) //value = true="all"|false="none|"text"|"element"
-	animate
-	hover
-	+fire     //trigger an event
-	+before //insertBefore
-	+after //insertAfter
+```diff
+++ isSvg 			//check if this tag is SVG tag
+++ hasClass: function (cls) { return (' ' + this.className + ' ').indexOf(' ' + cls + ' ') > -1; },
+-- clone   	//get a clone of this Element, or append a clone to somewhere
+-- unselectable //disable mouse selection, use .selectable instead
+++ selectable(value) //value = true="all"|false="none|"text"|"element"
+++ fire     //trigger an event
+++ before //insertBefore
+++ after //insertAfter
+```
 
 ### Render
-
-	-$select
-	-$slider
-	-$autocomplete //update this later
-	$sel      //common select->option/radio/checkbox function
-	$radio    
-	$checkbox
-	$rules    //add css declaration to DOM
-          @ => $styles
-	-?? do we need <datalist> ? not work in safari
+```diff
+-- $select
+-- $slider
+-- $autocomplete //update this later
+-- $rules    //add css declaration to DOM, move to $styles
+++ $styles
+```
 
 ### $app
+```diff
+[properties]
 
-	[properties]
+-- *lastView 	//remove this?
+-- *layout 			//use overlay only
+-- *userId 			//@TODO naming rules
+++ *__packages 		//move __packages here, all packages to preload
+++ *args 	        //move __args to here, js arguments
+++ *__runtimeIdx 	//move __runtimeIdx here, runtime Element idx
+++ *__layerIdx 		//move __layerIDX here, runtime layer index counter.
+++ *__layers 		//move __layers here, runtime all layers. merge to $app.layers?
+++ *__eventMatchers 	// move __eventMatchers here, supported eventtypes. move to $.fire?
+++ *__eventDefaultOptions // move __eventDefaultOptions here, default event options, move to $.fire or $?
 
-	*views 				//array : all rendered views names
-	*view  				//str :current view name
-	-?*lastView 	//remove this?
-	-*layout 			//use overlay only
-	*__included 	//@TODO naming rules
-	@-*userId 			//@TODO naming rules
-	*start_view 	//1st view
-	
-	+?*__packages 		//move __packages here, all packages to preload
-	+?*args 	        //move __args to here, js arguments
-	+?*__runtimeIdx 	//move __runtimeIdx here, runtime Element idx
-	+?*__layerIdx 		//move __layerIDX here, runtime layer index counter.
-	+?*__layers 		//move __layers here, runtime all layers. merge to $app.layers?
-	+?*__eventMatchers 	// move __eventMatchers here, supported eventtypes. move to $.fire?
- 	+?*__eventDefaultOptions // move __eventDefaultOptions here, default event options, move to $.fire or $?
+[methods]
 
+++ stop          //stop load process and remove all views
+-- loadView 	//change to openView
+++ openView		//
 
-	[methods]
+[delegates]
 
-	start 		//start an app
-	+stop          //stop load process and remove all views
-	loaded 	        //if there is $app.onload you have to exec this manualy
-	preloaded     	//auto, after all contents preloaded
-	handle 		//handle messages from view, and decide what to do next, the core feature of $app.
-	trans		//view transition
-	loadView 	//load a view
-	drawView 	//draw a view after loaded
-	closeView 	//close a view.
-        +showView      //#9
-	
-	[delegates]
-	
-	onload  	//optional, if view need read its url arguments.
-	onStop          //optional, be triggered after $app.stop called
-	+onError  	//optional, to handle common errors for this $app, such as unsupported, view_not_exists
-            @handle, viewNotExists, HTTPerror, onUnsupported...
-                *invalid_child_error : failed to insert child using $e
-                *http_parse_error : response data cannot parse to json
-                *http_server_error : response code from server is not 200
-                *unsupported_error : browser is not supported.
-                *app_include_error : failed to load modules using $.include.
-                *event_fire_error : failed to fire event
-                *view_not_exists_error : failed to init view($controller) object
-                *no_start_view_error : no $app.start_view & $conf.default_view
-                *unsupported_url_type_error : wrong params sent to $app.loadView
-                *wrong_func_url_error : call url of ~func_name, while func_name not exists
-	drawHeader 	//optional, draw common header
-	drawFooter 	//optional, draw common footer
-	-progressBar    //change to onLoadProgress
-	+onLoadProgress //optional, if there is preload contents, and your want to show progress, then implement this method
+++ onError  	//optional, to handle common errors for this $app, such as unsupported, view_not_exists
+        @handle, viewNotExists, HTTPerror, onUnsupported...
+            *invalid_child_error : failed to insert child using $e
+            *http_parse_error : response data cannot parse to json
+            *http_server_error : response code from server is not 200
+            *unsupported_error : browser is not supported.
+            *app_include_error : failed to load modules using $.include.
+            *event_fire_error : failed to fire event
+            *view_not_exists_error : failed to init view($controller) object
+            *no_start_view_error : no $app.start_view & $conf.default_view
+            *unsupported_url_type_error : wrong params sent to $app.loadView
+            *wrong_func_url_error : call url of ~func_name, while func_name not exists
+-- progressBar    //change to onLoadProgress
+++ onLoadProgress //optional, if there is preload contents, and your want to show progress, then implement this method
+```
 
 ### $controller
-	
-	[attrs]
-	layer // the <article> tag
-	name // required, name of the controller.
-	params // parameters from url
-	noHeader //0|1 
-	noFooter //0|1
-	header //the <header> tag
-	content //the <section> tag
-	footer //the <footer> tag
-	-wrapper //remove view.wrapper, use view.content instead
-	reusable //if this view should be rendered(drawContent|drawHeader|drawFooter) every time. 
-	__enhanced // weather this view object is extend from $controller.
-	
-	[method]
-	loaded  // if there is xxx_view.onload , you need to exec this inside onload after loading.
-	close   // close itself
-	@-redirect // redirect to other view
-	enhance  // extend xxx_view from $controller, NEVER DO this yourself.
-	clear(header=1,content=1,footer=1) //clear contents
 
-	[delegate]
-	drawHeader
-	drawContent
-	drawFooter
-	-onload
-	+onLoad
-	-onclose
-	+onClose
-	+onActive //work with view.reusable
-	+onInactive //work with view.reusable
+```diff
+[attrs]
+-- wrapper //remove view.wrapper, use view.content instead
+
+[method]
+-- redirect // redirect to other view
+
+[delegate]
+-- onload
+++ onLoad
+-- onclose
+++ onClose
+++ onActive //work with view.reusable
+++ onInactive //work with view.reusable
 	
-### -?$history  //merge with $app.views? to handle back button of browser.
-
-	*views  
-	push
-	init
-
-### $browser
+### $history  //merge with $app.views? to handle back button of browser.
+```
+-- $history
+```
