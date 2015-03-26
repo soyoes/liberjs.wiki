@@ -450,3 +450,7 @@ var MyClass = function(){
 
 
 ```
+
+### Timezone & date
+
+Commit a timestamp instead of a date string to the server,
