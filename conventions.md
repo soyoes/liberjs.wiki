@@ -71,6 +71,18 @@ var bar = $div({"data-mykey":"myvalue"});//GOOD
 var bar = $div({"mykey":"myvalue"});//BAD
 ```
 
+### 1.7 CSS classname & id name 
+* DO NOT use the same name with your $controller name as id or className !!!
+```Javascript
+var my_view = {
+  name :"my_view",
+  drawContent:function(w){
+    $div({"class":"my_view"}); //BAD, has a same name with the view
+    $div({"id":"my_view"}); //WORST, has a same id with the view
+  }
+}
+```
+
 # 2.Controller
 
 ### 2.1 Initialize.
