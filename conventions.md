@@ -454,3 +454,15 @@ var MyClass = function(){
 ### Timezone & date
 
 Commit a timestamp instead of a date string to the server,
+
+### Variable names
+
+* DO NOT use the same name of your $controller name
+```Javascript
+var my_view = {
+  name :"my_view" ,
+  drawContent : function(w){
+    var my_view = $div({},w); //BAD, conflict with view name
+  }
+}
+```
