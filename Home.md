@@ -36,3 +36,4 @@
 ## Coding Conventions
 * [Coding Conventions](https://github.com/soyoes/liberjs/wiki/conventions)
 * [CSS HTML Tips](https://github.com/soyoes/liberjs/wiki/CSS-HTML-Tips)
+* [VS Code snippets](https://github.com/soyoes/liberjs/wiki/snippets)
